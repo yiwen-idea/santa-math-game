@@ -2201,14 +2201,14 @@
         .modal-text { font-size: 1.15rem; line-height: 1.72; margin-bottom: 20px; }
         .modal-btn-group { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
-        #btnModalHome {
+        #btnModalHome, #chResHome {
             background-color: var(--gold-bg);
             border-color: var(--gold-star);
             color: #7D5A14;
             box-shadow: 0 3.5px 0 var(--gold-star);
         }
 
-        #btnPlayAgain {
+        #btnPlayAgain, #chResAgain {
             background-color: #E7F3E9;
             border-color: #6D9C78;
             color: #285D35;
@@ -2430,7 +2430,7 @@
         .task-header { flex-wrap: wrap; }
         .header-tools { margin-left: auto; }
         .task-instruction.stage1-big {
-            font-size: clamp(1.88rem, min(3.4vw, 5.2vh), 2.44rem);
+            font-size: calc(clamp(1.88rem, min(3.4vw, 5.2vh), 2.44rem) * var(--tz, 1));
             line-height: 1.35;
         }
 
@@ -2554,7 +2554,7 @@
             color: #3F654D;
         }
         .btn-pick-stage { background: #E1EDF1; border-color: #9DBFCC; color: #35606F; box-shadow: 0 3.5px 0 #9DBFCC; }
-        #btnPickStage { background: #E1EDF1; border-color: #9DBFCC; color: #35606F; box-shadow: 0 3.5px 0 #9DBFCC; }
+        #btnPickStage, #chResStory { background: #E1EDF1; border-color: #9DBFCC; color: #35606F; box-shadow: 0 3.5px 0 #9DBFCC; }
 
         @keyframes tabNudge {
             0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(242, 196, 109, 0); }
@@ -2854,7 +2854,7 @@
         .modal-santa-row { margin-bottom: 6px; }
         .modal-tree { font-size: 3rem; line-height: 1; }
 
-        #btnPickStage { background: #FFFBEA; border: 2.5px solid var(--p-ink); color: var(--p-ink); box-shadow: 0 3.5px 0 var(--p-line); }
+        #btnPickStage, #chResStory { background: #FFFBEA; border: 2.5px solid var(--p-ink); color: var(--p-ink); box-shadow: 0 3.5px 0 var(--p-line); }
 
         /* 加數是 0 時，空的格子顯示提示文字 */
         .zero-empty-note { flex: 1 0 100%; width: 100%; box-sizing: border-box; padding: 4px 2px; word-break: keep-all; grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; min-height: 36px; font-weight: 900; color: var(--gold-dark); opacity: .85; text-align: center; }
@@ -2874,6 +2874,618 @@
             .aligned-num-card, .aligned-answer-card { height: 54px; min-height: 54px; }
             .num-choice-btn { min-height: 34px; }
             .combined-ten-frame-box { padding: 1px 8px; }
+        }
+
+        /* ==========================================================================
+           綜合考驗：主畫面第三張卡片＋考驗畫面
+           ========================================================================== */
+        @media (min-width: 861px) { .portal-grid { grid-template-columns: repeat(3, 1fr); } }
+        #lobbyScreen .portal-card.challenge-portal { box-shadow: inset 0 0 0 5px var(--p-cream), inset 0 0 0 7.5px var(--p-line), 0 6px 0 #6F2E27; }
+        #lobbyScreen .portal-card.challenge-portal:active { box-shadow: inset 0 0 0 5px var(--p-cream), inset 0 0 0 7.5px var(--p-line), 0 2px 0 #6F2E27; }
+        #lobbyScreen .challenge-portal .portal-icon-circle { background-color: var(--gold-star); border: 3px solid var(--p-ink); color: var(--p-ink); }
+        #lobbyScreen .challenge-portal .portal-title { color: var(--gold-dark); }
+        #lobbyScreen .challenge-portal .portal-enter-pill { background-color: var(--gold-star); color: var(--p-ink); border: 2.5px solid var(--p-ink); border-radius: 18px; }
+        .op-mode-badge.star-badge { background: var(--p-cream); border: 2.5px solid var(--gold-star); color: var(--gold-dark); }
+
+        .e-who { color: #3E8A4B; } .e-when { color: #D1457F; } .e-where { color: #2F7FB8; } .e-what { color: #D9772B; }
+        .challenge-screen {
+            width: 100%; max-width: 1380px; flex: 1; min-height: 0; display: flex; flex-direction: column;
+            padding: 4px 14px 8px; z-index: 10; overflow: hidden; font-family: "Huninn", "BiauKai", "Noto Sans TC", sans-serif;
+        }
+        .ch-play { flex: 1; min-height: 0; display: grid; grid-template-columns: 210px 1fr; gap: 10px; }
+        .ch-side, .ch-body, .ch-finish {
+            background-color: var(--p-cream); border-radius: 26px;
+            box-shadow: inset 0 0 0 5px var(--p-cream), inset 0 0 0 7.5px var(--p-line), 0 5px 0 #6F2E27;
+        }
+        .ch-side { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 14px 12px; min-height: 0; }
+        .ch-santa-svg { width: 100%; max-width: 150px; height: auto; max-height: 38vh; }
+        .ch-bubble { font-weight: 900; text-align: center; line-height: 1.55; font-size: clamp(0.95rem, 2.1vh, 1.2rem); color: var(--p-ink); }
+        .ch-body { padding: 14px 22px; display: flex; flex-direction: column; gap: 6px; min-height: 0; overflow: hidden; }
+        .ch-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; flex-shrink: 0; }
+        .ch-progress .dot { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #FFFBEA; border: 2px solid #D9C98F; font-weight: 900; margin-right: 6px; color: var(--ink-muted); }
+        .ch-progress .dot.now { background: var(--gold-star); border-color: var(--p-ink); color: var(--p-ink); }
+        .ch-progress .dot.done { background: var(--sage-main); border-color: var(--p-ink); color: var(--p-cream); }
+        .ch-progress .dot.gold { background: var(--gold-star); border-color: var(--p-ink); color: var(--p-ink); }
+        .ch-legend .chip { display: inline-block; padding: 0 12px; border-radius: 999px; font-weight: 900; margin-left: 6px; background: #fff; border: 2.5px solid currentColor; }
+        .ch-story { font-size: clamp(1.4rem, 4.1vh, 2.1rem); font-weight: 900; line-height: 1.65; color: var(--p-ink); flex-shrink: 0; }
+        .ch-story .e-q { color: var(--p-ink); }
+        .ch-story .kw { display: inline-block; vertical-align: bottom; border-bottom: 4px dotted currentColor; padding-bottom: 1px; margin-bottom: 2px; }
+        .ch-story .e-key.pulse .kw { animation: chPulse 0.8s ease-in-out 3; border-radius: 6px; }
+        @keyframes chPulse { 50% { background: #FFD966; } }
+        .ch-step { font-weight: 900; color: var(--rose-main); font-size: clamp(1rem, 2.4vh, 1.25rem); flex-shrink: 0; }
+        .ch-area { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 8px; }
+        .ch-judge { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 4px; align-items: start; }
+        .ch-judge-btn { display: flex; flex-direction: column; align-items: center; gap: 0; padding: 8px 10px; border: 3px solid var(--p-ink); border-radius: 22px; color: var(--p-cream); font-family: inherit; cursor: pointer; box-shadow: 0 5px 0 var(--p-ink); }
+        .ch-judge-btn.add { background: var(--sage-main); } .ch-judge-btn.sub { background: var(--rose-main); }
+        .ch-judge-btn > b { font-size: clamp(1.8rem, 5.5vh, 2.6rem); line-height: 1.1; }
+        .ch-judge-btn > span { font-size: clamp(1.2rem, 3.4vh, 1.7rem); font-weight: 900; }
+        .ch-judge-btn > small { font-size: clamp(0.85rem, 2vh, 1.05rem); opacity: .95; }
+        .ch-judge-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--p-ink); }
+        .ch-judge-btn.wrong { opacity: .5; animation: chShake .4s; }
+        @keyframes chShake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+        .ch-chosen { align-self: flex-start; padding: 0 14px; border-radius: 999px; font-weight: 900; border: 2.5px solid; background: #fff; }
+        .ch-chosen.add { color: var(--sage-dark); } .ch-chosen.sub { color: var(--rose-main); }
+        .ch-visual { font-size: clamp(1.2rem, 3.4vh, 1.9rem); background: #FFFBEA; border: 2px dashed #D9C98F; border-radius: 16px; padding: 3px 12px; display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; line-height: 1.35; }
+        .ch-visual > .plus { font-weight: 900; font-size: 1.6rem; color: var(--p-ink); }
+        .ch-visual .gone { opacity: .35; filter: grayscale(1); }
+        .ch-eq { display: flex; align-items: center; justify-content: center; gap: 12px; }
+        .ch-eq .op { font-size: 2rem; font-weight: 900; color: var(--p-ink); }
+        .ch-eq .num { min-width: 84px; height: clamp(50px, 9vh, 66px); display: grid; place-items: center; font-size: clamp(1.8rem, 5vh, 2.5rem); font-weight: 900; background: #fff; border: 3px solid; border-radius: 16px; }
+        .ch-eq .n1 { border-color: var(--sage-main); color: var(--sage-dark); } .ch-eq .n2 { border-color: var(--rose-main); color: var(--rose-dark); }
+        .ch-eq .ans { border: 3px dashed var(--gold-star); background: #FFF0B8; color: var(--gold-dark); }
+        .ch-eq .ans.shown { background: var(--sage-main); border: 3px solid var(--p-ink); color: var(--p-cream); }
+        .ch-choices { display: flex; gap: 12px; justify-content: center; }
+        .ch-choice { flex: 1; max-width: 220px; min-height: clamp(40px, 7.5vh, 52px); font-size: clamp(1.5rem, 4vh, 1.9rem); font-weight: 900; border: 2.5px solid var(--p-ink); border-radius: 16px; background: #FFFBEA; color: var(--p-ink); box-shadow: 0 3.5px 0 var(--p-line); font-family: inherit; cursor: pointer; }
+        .ch-choice.correct { background: var(--sage-main); color: var(--p-cream); box-shadow: 0 3.5px 0 var(--p-ink); }
+        .ch-choice.wrong { background: var(--rose-bg); color: var(--rose-main); opacity: .7; animation: chShake .4s; }
+        .ch-next-row { display: flex; justify-content: center; min-height: 44px; margin-top: auto; }
+        .ch-next { padding: 6px 26px; font-size: 1.2rem; font-weight: 900; background: var(--sage-main); color: var(--p-cream); border: 2.5px solid var(--p-ink); border-radius: 18px; box-shadow: 0 3.5px 0 var(--p-ink); font-family: inherit; cursor: pointer; }
+        .ch-next.ghost { background: #FFFBEA; color: var(--p-ink); }
+        .ch-finish { flex: 1; min-height: 0; padding: 14px 24px; display: flex; flex-direction: column; gap: 8px; overflow: auto; }
+        .fin-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; }
+        .fin-title { font-size: 1.7rem; font-weight: 900; color: var(--rose-main); }
+        .fin-score { font-weight: 900; } .fin-score > b { font-size: 1.5rem; color: var(--gold-dark); }
+        .fin-tip { margin: 0; font-weight: 700; line-height: 1.7; }
+        .fin-four { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+        .fin-four .box { border-radius: 16px; padding: 6px 10px; border: 2.5px solid; font-weight: 700; line-height: 1.6; }
+        .fin-four .box > b { display: block; font-size: 1.25rem; }
+        .fin-four .who { background: #E4F1DF; color: #3E8A4B; } .fin-four .when { background: #FBE1EC; color: #D1457F; }
+        .fin-four .where { background: #DDEEF8; color: #2F7FB8; } .fin-four .what { background: #FBE8D3; color: #D9772B; }
+        .fin-example { background: #FFFBEA; border: 2px dashed #D9C98F; border-radius: 16px; padding: 6px 14px; font-weight: 900; font-size: clamp(1.1rem, 2.8vh, 1.5rem); line-height: 1.7; }
+        .fin-example em { font-style: normal; color: var(--ink-muted); font-size: .9rem; margin-right: 6px; }
+        .fin-frame { background: #FFF0B8; border: 2px dashed var(--p-line); border-radius: 16px; padding: 6px 14px; font-weight: 900; line-height: 1.7; }
+        .fin-remind { color: var(--rose-main); font-weight: 900; }
+        .fin-btns { display: flex; gap: 12px; justify-content: center; margin-top: auto; padding-top: 4px; }
+        @media (max-width: 860px), (max-height: 520px) {
+            .challenge-screen, .ch-play, .ch-body, .ch-side, .ch-finish { overflow: visible; min-height: auto; }
+        }
+        @media (max-width: 860px) {
+            .ch-play { grid-template-columns: minmax(0, 1fr); }
+            .challenge-screen { padding: 4px 8px 8px; }
+            .ch-body { padding: 10px 12px; min-width: 0; }
+            .ch-story { font-size: 1.3rem; line-height: 1.7; }
+            .ch-legend .chip { margin: 2px 4px 0 0; font-size: .85rem; }
+            .ch-eq { gap: 6px; flex-wrap: wrap; }
+            .ch-eq .num { min-width: 58px; height: 52px; font-size: 1.7rem; }
+            .ch-eq .op { font-size: 1.5rem; }
+            .ch-choices { gap: 8px; }
+            .ch-choice { min-width: 0; }
+            .ch-judge-btn > small { font-size: .8rem; }
+            .ch-side { flex-direction: row; padding: 8px 12px; }
+            .ch-santa-svg { width: 72px; max-height: none; }
+            .fin-four { grid-template-columns: repeat(2, 1fr); }
+            .ch-judge { gap: 10px; }
+        }
+
+        /* 個人模式表現等級（精熟／基礎／待加強） */
+        .modal-box { max-height: 94vh; overflow: auto; }
+        .modal-perf { background: #FFFBEA; border: 2px dashed #D9C98F; border-radius: 16px; padding: 8px 12px; margin: 8px 0; text-align: center; display: flex; flex-direction: column; gap: 4px; align-items: center; }
+        .perf-level { display: inline-block; padding: 2px 18px; border-radius: 999px; border: 2.5px solid var(--p-ink); font-weight: 900; font-size: 1.15rem; box-shadow: 0 2.5px 0 var(--p-ink); color: var(--p-ink); }
+        .perf-level.master { background: #FFE08A; } .perf-level.basic { background: #CFE3B0; } .perf-level.grow { background: #F9D3CC; }
+        .perf-dots .pd { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--p-ink); font-weight: 900; margin: 0 3px; color: var(--p-ink); }
+        .pd.p2 { background: var(--gold-star); } .pd.p1 { background: #CFE3B0; } .pd.p0 { background: #EEE; color: #999; }
+        .perf-stats, .perf-sug { font-size: .95rem; font-weight: 700; line-height: 1.6; color: var(--p-ink); }
+        .perf-sug { color: var(--rose-main); }
+        .perf-rubric { font-size: .85rem; text-align: left; color: var(--ink-muted); max-width: 520px; }
+        .perf-rubric summary { cursor: pointer; font-weight: 900; text-align: center; }
+        .fin-perf { background: #FFFBEA; border: 2px dashed #D9C98F; border-radius: 16px; padding: 6px 12px; display: flex; flex-direction: column; gap: 4px; align-items: center; text-align: center; }
+        .perf-dims { display: flex; gap: 18px; flex-wrap: wrap; justify-content: center; font-weight: 900; }
+        .perf-dims b { padding: 0 10px; border-radius: 999px; border: 2px solid var(--p-ink); color: var(--p-ink); }
+        .perf-dims b.master { background: #FFE08A; } .perf-dims b.basic { background: #CFE3B0; } .perf-dims b.grow { background: #F9D3CC; }
+        .perf-dims i { font-style: normal; color: var(--ink-muted); font-size: .9rem; }
+
+        /* 綜合考驗：題型標籤、比較型圖示、延伸任務 */
+        .ch-chosen .kind { margin-left: 6px; padding: 0 8px; border-radius: 999px; background: #FFF0B8; color: var(--gold-dark); border: 1.5px solid var(--gold-star); }
+        .ch-visual .cmp { display: flex; flex-direction: column; gap: 2px; width: 100%; }
+        .ch-visual .cmp .row { display: flex; align-items: center; gap: 8px; justify-content: center; }
+        .ch-visual .tag { font-size: .8rem; font-weight: 900; color: var(--ink-muted); min-width: 4.5em; text-align: right; }
+        .ch-visual .extra { background: #FFE9A8; border-radius: 10px; box-shadow: 0 0 0 2px var(--gold-star); margin-left: 4px; }
+        .ch-visual .need { opacity: .4; border-bottom: 3px dashed var(--rose-main); }
+        .perf-kinds { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+        .perf-kinds .kchip { padding: 0 12px; border-radius: 999px; border: 2px solid var(--p-ink); font-weight: 900; font-size: .92rem; }
+        .kchip.ok { background: #CFE3B0; } .kchip.try { background: #FBE3DD; }
+        .fin-tasks { display: flex; gap: 10px; flex-wrap: wrap; }
+        .fin-tasks .task { padding: 3px 14px; border-radius: 14px; border: 2px solid var(--p-ink); font-weight: 900; background: #FFFBEA; }
+        .fin-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+        .fin-chip { padding: 3px 14px; border-radius: 999px; border: 2.5px solid var(--p-ink); background: #FFFBEA; font-family: inherit; font-weight: 900; font-size: 1.05rem; cursor: pointer; box-shadow: 0 2.5px 0 var(--p-line); }
+        .fin-chip.on { background: var(--gold-star); }
+        #finPick { display: flex; flex-direction: column; gap: 6px; }
+        .fin-eq { font-size: clamp(1.6rem, 4.5vh, 2.2rem); font-weight: 900; color: var(--rose-main); text-align: center; }
+
+        /* 故事表現評量 */
+        .fin-frame.explain { background: #E8F0DD; border-color: var(--sage-main); }
+        .fin-rate { background: #FFFBEA; border: 2px solid var(--p-ink); border-radius: 18px; padding: 8px 14px; display: flex; flex-direction: column; gap: 6px; }
+        .sr-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 1.15rem; }
+        .sr-who { font-weight: 900; font-size: .95rem; }
+        .sr-rater { margin-left: 6px; padding: 0 12px; border-radius: 999px; border: 2px solid var(--p-ink); background: #fff; font-family: inherit; font-weight: 900; cursor: pointer; }
+        .sr-rater.on { background: var(--gold-star); }
+        .sr-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 4px 0; border-top: 1.5px dashed #D9C98F; }
+        .sr-q { display: flex; flex-direction: column; font-weight: 900; line-height: 1.5; }
+        .sr-q > span { font-weight: 700; color: var(--ink-muted); font-size: .92rem; }
+        .sr-btns { display: flex; gap: 8px; }
+        .sr-btn { padding: 3px 14px; border-radius: 14px; border: 2.5px solid var(--p-ink); background: #fff; font-family: inherit; font-weight: 900; cursor: pointer; box-shadow: 0 2.5px 0 var(--p-line); }
+        .sr-btn.master.on { background: #FFE08A; } .sr-btn.basic.on { background: #CFE3B0; } .sr-btn.grow.on { background: #F9D3CC; }
+        .sr-btn.on { transform: translateY(2px); box-shadow: 0 0 0 var(--p-line); }
+        .sr-summary { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; }
+        .sr-text { width: 100%; min-height: 110px; font-family: inherit; font-size: .9rem; border: 2px solid var(--p-ink); border-radius: 12px; padding: 6px; }
+        .sr-rubric { font-size: .85rem; color: var(--ink-muted); }
+        .sr-rubric summary { cursor: pointer; font-weight: 900; }
+        .sr-rubric table { border-collapse: collapse; width: 100%; margin-top: 4px; }
+        .sr-rubric th, .sr-rubric td { border: 1.5px solid #D9C98F; padding: 3px 6px; text-align: left; vertical-align: top; }
+        .sr-rubric thead th { background: #FFF0B8; }
+
+        .ch-step:empty { display: none; }
+
+        /* 題目和下方作答區拉開距離 */
+        .ch-story { margin-bottom: 14px; }
+        .ch-area { gap: 10px; }
+        .ch-judge { margin-top: 6px; }
+        @media (max-height: 640px) and (min-width: 861px) { .ch-story { margin-bottom: 8px; } .ch-area { gap: 6px; } }
+
+        /* 第一、二關：逐步出現的提示（先讀題 → 看圖示 → 看算式） */
+        #visualArena { position: relative; }
+        #visualArena[data-pic="0"] .aligned-workbench > .zone-panel,
+        #visualArena[data-pic="0"] .aligned-workbench > .divider-column,
+        #visualArena[data-pic="0"] .aligned-workbench > .top-eq-spacer,
+        #visualArena[data-pic="0"] .aligned-workbench > .top-ans-spacer,
+        #visualArena[data-pic="0"] .aligned-workbench > .align-arrow-row,
+        #visualArena[data-pic="0"] .total-stage-card,
+        #visualArena[data-pic="0"] .sub-equation-row,
+        #visualArena[data-eq="0"] .aligned-workbench > .align-arrow-row,
+        #visualArena[data-eq="0"] .aligned-workbench > .aligned-num-card,
+        #visualArena[data-eq="0"] .aligned-workbench > .aligned-operator-cell,
+        #visualArena[data-eq="0"] .aligned-workbench > .aligned-answer-card,
+        #visualArena[data-eq="0"] .minuend-card,
+        #visualArena[data-eq="0"] .sub-equation-row > .eq-symbol,
+        #visualArena[data-eq="0"] .sub-answer-box { visibility: hidden; }
+        .gate-hide { display: none !important; }
+        .hint-overlay { position: absolute; inset: 0; pointer-events: none; z-index: 6; }
+        .hint-btn { pointer-events: auto; position: absolute; left: 50%; transform: translateX(-50%); padding: 8px 28px; font-size: clamp(1.1rem, 3vh, 1.45rem); font-weight: 900; border-radius: 20px; border: 3px solid var(--p-ink); background: var(--gold-star); color: var(--p-ink); box-shadow: 0 5px 0 var(--p-ink); font-family: inherit; cursor: pointer; animation: hintPulse 1.6s ease-in-out infinite; }
+        .hint-btn.pic { top: 36%; } .hint-btn.eq { top: 68%; }
+        .hint-btn:active { transform: translateX(-50%) translateY(3px); box-shadow: 0 2px 0 var(--p-ink); }
+        @keyframes hintPulse { 50% { box-shadow: 0 5px 0 var(--p-ink), 0 0 0 8px rgba(230, 176, 62, .45); } }
+
+        /* 綜合考驗：答錯時，關鍵字閃爍提醒 */
+        .ch-story.flash .kword { animation: kwFlash .7s ease-in-out infinite; border-radius: 6px; padding: 0 2px; font-weight: 900; }
+        @keyframes kwFlash { 0%, 100% { background: transparent; } 50% { background: #FFD966; color: #B33A2F; } }
+
+        .hint-btn.eq.sub { left: 68%; top: 72%; }
+
+        /* 三張大卡本身就能點，取消重複的「進入…」按鈕 */
+        #lobbyScreen .portal-enter-pill { display: none !important; }
+        #lobbyScreen .portal-card { justify-content: center; }
+
+        /* 綜合考驗：題目與按鈕整組置中，避免全部擠在上方 */
+        @media (min-width: 861px) {
+            .ch-top { margin-bottom: auto; }
+            .ch-story { font-size: clamp(1.5rem, 4.8vh, 2.5rem); margin-bottom: clamp(14px, 4vh, 40px); }
+            .ch-area { flex: none; margin-bottom: auto; }
+            .ch-judge { gap: 22px; margin-top: 0; }
+            .ch-judge-btn { min-height: clamp(96px, 20vh, 190px); justify-content: center; border-radius: 28px; }
+            .ch-judge-btn > b { font-size: clamp(2.4rem, 8vh, 4rem); }
+            .ch-judge-btn > span { font-size: clamp(1.5rem, 4.5vh, 2.3rem); }
+            .ch-next-row { margin-top: 0; }
+        }
+        @media (min-width: 861px) and (max-height: 640px) {
+            .ch-judge-btn { min-height: 80px; }
+            .ch-story { margin-bottom: 8px; }
+        }
+
+        /* 大廳三張卡：小標＋大標＋一句話＋三個小標籤，排版更俐落 */
+        #lobbyScreen .portal-card { justify-content: center; gap: clamp(6px, 1.4vh, 14px); padding: clamp(10px, 2vh, 22px) 18px; }
+        #lobbyScreen .portal-title { display: flex; flex-direction: column; align-items: center; gap: clamp(2px, .6vh, 6px); }
+        #lobbyScreen .pt-kick { font-size: clamp(.8rem, 1.5vh, 1rem); font-weight: 900; padding: 0 14px; border-radius: 999px; border: 2px solid currentColor; background: rgba(255,255,255,.55); letter-spacing: .08em; }
+        #lobbyScreen .pt-main { font-size: clamp(1.5rem, 4.4vh, 2.3rem); line-height: 1.25; white-space: nowrap; letter-spacing: .06em; }
+        #lobbyScreen .portal-desc { background: none; padding: 0 4px; display: flex; flex-direction: column; align-items: center; gap: clamp(6px, 1.4vh, 12px); border-top: 2px dashed rgba(168,69,59,.35); padding-top: clamp(8px, 1.6vh, 14px); font-size: clamp(.9rem, 1.9vh, 1.1rem); line-height: 1.7; }
+        #lobbyScreen .pd-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+        #lobbyScreen .pd-chip { font-size: clamp(.78rem, 1.5vh, .95rem); font-weight: 900; padding: 0 12px; border-radius: 999px; background: rgba(122,138,62,.16); color: var(--p-ink); border: 1.5px solid rgba(58,40,30,.35); }
+        #lobbyScreen .sub-portal .pd-chip { background: rgba(192,70,60,.13); }
+        #lobbyScreen .challenge-portal .pd-chip { background: rgba(230,176,62,.28); }
+        #lobbyScreen .add-portal .portal-title { color: var(--p-olive); }
+        #lobbyScreen .challenge-portal .portal-title { color: var(--gold-dark); }
+        #lobbyScreen .pd-line { text-wrap: balance; }
+        @media (max-width: 860px) { #lobbyScreen .pt-main { font-size: 1.5rem; } }
+
+        /* 卡片只留圖示＋標題，說明文字與小標籤取消 */
+        #lobbyScreen .portal-desc { display: none !important; }
+        #lobbyScreen .portal-card { gap: clamp(12px, 3vh, 28px); }
+        #lobbyScreen .portal-icon-circle { width: clamp(72px, 14vh, 130px); height: clamp(72px, 14vh, 130px); font-size: clamp(2.8rem, 7vh, 5rem); margin-top: 0; }
+        #lobbyScreen .pt-kick { font-size: clamp(.9rem, 1.9vh, 1.2rem); }
+        #lobbyScreen .pt-main { font-size: clamp(1.8rem, 5.6vh, 3rem); }
+        @media (max-width: 860px) {
+            #lobbyScreen .portal-card { gap: 6px; }
+            #lobbyScreen .portal-icon-circle { width: 64px; height: 64px; font-size: 2.4rem; }
+            #lobbyScreen .pt-main { font-size: 1.7rem; }
+        }
+
+        /* 綜合考驗作答階段：圖示、算式、選項依畫面高度放大，整組置中 */
+        @media (min-width: 861px) {
+            .ch-area { gap: clamp(8px, 2vh, 20px); }
+            .ch-visual { font-size: clamp(1.6rem, 5.2vh, 3rem); padding: clamp(4px, 1.2vh, 12px) 16px; border-radius: 20px; }
+            .ch-visual > .plus { font-size: clamp(1.8rem, 5vh, 2.8rem); }
+            .ch-eq { gap: clamp(12px, 2vw, 28px); }
+            .ch-eq .op { font-size: clamp(2.2rem, 6vh, 3.4rem); }
+            .ch-eq .num { min-width: clamp(90px, 9vw, 140px); height: clamp(56px, 11vh, 100px); font-size: clamp(2.2rem, 6.5vh, 3.8rem); border-radius: 20px; }
+            .ch-choices { gap: clamp(14px, 2vw, 28px); }
+            .ch-choice { max-width: 280px; min-height: clamp(48px, 10vh, 84px); font-size: clamp(1.8rem, 5.4vh, 3rem); border-radius: 20px; }
+            .ch-chosen { font-size: clamp(1rem, 2.4vh, 1.4rem); }
+            .ch-next-row { min-height: 0; margin-top: clamp(4px, 1.5vh, 16px); }
+            .ch-next { padding: clamp(6px, 1.4vh, 12px) 38px; font-size: clamp(1.2rem, 3vh, 1.8rem); }
+        }
+        @media (min-width: 861px) and (max-height: 640px) {
+            .ch-visual { font-size: 1.5rem; }
+            .ch-eq .num { height: 52px; font-size: 2rem; }
+            .ch-choice { min-height: 44px; font-size: 1.7rem; }
+            .ch-story { font-size: clamp(1.3rem, 4.2vh, 1.8rem); }
+        }
+
+        /* 答案選項加寬 */
+        @media (min-width: 861px) {
+            .ch-choices { width: 100%; gap: clamp(14px, 2vw, 26px); }
+            .ch-choice { flex: 1 1 0; max-width: none; }
+        }
+
+        /* 注音國字統一：每個字的高度一致，數字與標點和國字同樣對齊 */
+        .zy-word { min-height: 1.3em; align-items: center; }
+        .zy-char { line-height: 1.3; }
+        .zy-plain { display: inline-flex; align-items: center; justify-content: center; min-height: 1.3em; line-height: 1.3; vertical-align: middle; font-weight: inherit; font-family: inherit; margin: 0 1px; }
+        .zy-box { font-size: 0.42em; }
+
+        /* 評量規準：分類、一行一行排好 */
+        .perf-rubric { max-width: 520px; width: 100%; margin: 6px auto 0; }
+        .perf-rubric[open] summary { margin-bottom: 8px; }
+        .pr-group { background: rgba(255,255,255,.6); border: 2px solid rgba(168,69,59,.25); border-radius: 14px; padding: 8px 12px; margin-bottom: 8px; }
+        .pr-head { font-weight: 900; color: var(--p-red, #A8453B); font-size: 1rem; margin-bottom: 4px; text-align: left; }
+        .pr-row { display: flex; align-items: center; gap: 10px; padding: 3px 0; border-top: 1px dashed rgba(168,69,59,.22); }
+        .pr-row:first-of-type { border-top: none; }
+        .pr-tag { flex: none; min-width: 4.8em; text-align: center; font-weight: 900; padding: 0 10px; border-radius: 999px; border: 2px solid currentColor; background: #fff; font-size: .95rem; }
+        .pr-tag.g2, .pr-tag.master { color: #9A6A00; background: #FFF0B8; }
+        .pr-tag.g1, .pr-tag.basic { color: #3F6B2F; background: #E4F0D6; }
+        .pr-tag.g0, .pr-tag.grow { color: #A8453B; background: #FBE4DC; }
+        .pr-text { text-align: left; font-weight: 800; color: var(--p-ink, #3A2A22); font-size: .95rem; line-height: 1.6; }
+
+        /* 故事延伸創作分成兩步：編故事 → 故事評量 */
+        #finStep1, #finStep2 { display: flex; flex-direction: column; gap: 10px; }
+        #finStep1.hidden, #finStep2.hidden { display: none; }
+        .fin-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+        .fin-stepdots { display: flex; gap: 8px; }
+        .fin-stepdots span { width: 14px; height: 14px; border-radius: 50%; background: #E8D9A8; border: 2px solid #C9B66E; }
+        .fin-stepdots span.on { background: var(--gold-star); border-color: var(--p-ink, #3A2A22); }
+        #finStep1 .fin-btns, #finStep2 .fin-btns { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 6px; }
+        #finToRate { font-size: 1.3rem; padding: 10px 34px; }
+
+        .fin-chip { color: var(--p-ink, #3A2A22); }
+        @media (max-width: 860px) {
+            /* 手機：故事頁內容置中、算式按鈕兩欄等寬 */
+            #chFinish { align-items: stretch; }
+            #finStep1 .fin-head, #finStep2 .fin-head { flex-direction: column; justify-content: center; gap: 6px; text-align: center; }
+            #chFinish .fin-title { text-align: center; font-size: 1.6rem; }
+            #chFinish .fin-tip { text-align: center; }
+            #chFinish .fin-chips { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; max-width: 420px; margin: 0 auto; }
+            #chFinish .fin-chip { width: 100%; text-align: center; padding: 6px 4px; font-size: 1.15rem; }
+            #chFinish .fin-eq { text-align: center; }
+            #chFinish .fin-four { grid-template-columns: 1fr 1fr; }
+            #chFinish .fin-btns { flex-direction: column; align-items: stretch; width: 100%; max-width: 420px; margin: 6px auto 0; }
+            #chFinish .fin-btns .ch-next { width: 100%; }
+            #chFinish .fin-remind { text-align: center; }
+        }
+
+        @media (max-width: 860px) {
+            #chFinish .sr-head { flex-direction: column; justify-content: center; text-align: center; }
+            #chFinish .sr-who { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 6px; }
+            #chFinish .sr-rater { margin-left: 0; }
+            #chFinish .sr-row { flex-direction: column; align-items: stretch; text-align: center; }
+            #chFinish .sr-q { align-items: center; }
+            #chFinish .sr-btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+            #chFinish .sr-btn { white-space: nowrap; padding: 4px 2px; font-size: .9rem; }
+        }
+
+        .sr-raters { display: inline-flex; gap: 6px; }
+        .sr-raters .sr-rater { margin-left: 0; }
+        @media (max-width: 860px) {
+            #chFinish .sr-who { flex-direction: column; gap: 6px; }
+            #chFinish .sr-raters { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; max-width: 320px; }
+            #chFinish .sr-rater { white-space: nowrap; padding: 3px 4px; }
+        }
+
+        @media (max-width: 860px) {
+            /* 手機：教學模式設定列與上方卡片保持距離 */
+            #lobbyScreen .portal-grid { gap: 16px; margin-bottom: 18px; }
+            #lobbyScreen .lobby-mode-bar { margin-top: 12px; padding-top: 14px; padding-bottom: 14px; gap: 10px; }
+        }
+
+        /* 雪橇進度條加大，教室後方也看得清楚 */
+        .sleigh-progress-box { flex: 0 1 44%; min-width: 260px; }
+        .range-group-card { flex: 1 1 56%; }
+        .track-rail { height: 34px; padding: 0 16px; }
+        .track-rail::before { left: 20px; right: 20px; border-top-width: 3px; }
+        .ornament-dot { width: 22px; height: 22px; font-size: 13px; border-width: 2px; }
+        .sleigh-mover { font-size: 2.5rem; transform: translate(-50%, -58%); }
+        .tree-goal { font-size: 2.1rem; }
+        .track-label { font-size: clamp(.9rem, 1.4vw, 1.05rem); }
+        @media (max-width: 860px) {
+            .sleigh-progress-box, .range-group-card { flex: 1 1 100%; min-width: 0; }
+            .track-rail { height: 32px; }
+            .sleigh-mover { font-size: 2.3rem; }
+            .tree-goal { font-size: 1.9rem; }
+        }
+        @media (max-height: 640px) and (min-width: 861px) {
+            .track-rail { height: 28px; }
+            .ornament-dot { width: 18px; height: 18px; font-size: 11px; }
+            .sleigh-mover { font-size: 2rem; }
+            .tree-goal { font-size: 1.7rem; }
+            .sleigh-progress-box { flex: 0 1 44%; min-width: 0; }
+        }
+
+        /* 比較型：上下兩排靠左對齊、一對一拉線 */
+        .ch-visual .cmp { display: grid; grid-template-columns: auto repeat(var(--n, 6), 1.7em); grid-template-rows: auto 1.1em auto; column-gap: 6px; row-gap: 0; justify-content: center; align-items: center; width: auto; }
+        .ch-visual .cmp .tag { text-align: right; padding-right: 6px; white-space: nowrap; }
+        .ch-visual .cmp .cc { text-align: center; line-height: 1.3; border-radius: 10px; }
+        .ch-visual .cmp .cc.extra { background: #FFE9A8; box-shadow: 0 0 0 2px var(--gold-star); }
+        .ch-visual .cmp .cl { justify-self: center; align-self: stretch; width: 0; border-left: 3px dashed var(--rose-main); }
+        .sub-five-grid.cmp-grid { --cw: min(clamp(30px, 6vh, 50px), calc((100vw - 200px) / 10)); grid-template-columns: auto repeat(var(--n, 6), var(--cw)); grid-template-rows: var(--cw) 22px var(--cw); grid-auto-rows: auto; justify-content: center; gap: 0 6px; }
+        .sub-five-grid.cmp-grid .sub-unit-cell { width: var(--cw); height: var(--cw); }
+        .sub-five-grid.cmp-grid .sub-unit-cell svg.item-svg { width: 62%; height: 62%; }
+        .cmp-label { font-weight: 900; font-size: .95rem; padding-right: 8px; text-align: right; white-space: nowrap; align-self: center; color: var(--p-ink, #3A2A22); }
+        .cmp-line { justify-self: center; align-self: stretch; width: 0; border-left: 3px dashed var(--rose-main); }
+        .cmp-ref { cursor: default; pointer-events: none; background: #FFFBEA; }
+
+        @media (max-width: 860px) {
+            .ch-visual .cmp { font-size: min(1.6rem, calc(250px / (var(--n, 6) * 1.35))); grid-template-columns: auto repeat(var(--n, 6), 1.35em); column-gap: 3px; }
+            .ch-visual .cmp .tag { font-size: .62rem; min-width: 0; max-width: 3.2em; white-space: normal; padding-right: 2px; line-height: 1.2; }
+            .sub-five-grid.cmp-grid { --cw: min(clamp(22px, 6vh, 50px), calc((100vw - 190px) / var(--n, 6))); gap: 0 3px; padding: 6px 6px; }
+            .cmp-label { font-size: .7rem; max-width: 4.2em; white-space: normal; padding-right: 2px; line-height: 1.2; }
+        }
+
+        /* 綜合考驗：作答階段排版更緊湊，下一題按鈕一定看得到 */
+        .ch-body { overflow-y: auto; }
+        @media (min-width: 861px) {
+            .ch-body.solving .ch-story { font-size: clamp(1.3rem, 3.8vh, 2.1rem); margin-bottom: clamp(6px, 1.6vh, 16px); line-height: 1.5; }
+            .ch-body.solving .ch-area { gap: clamp(5px, 1.2vh, 12px); }
+            .ch-body.solving .ch-visual { font-size: clamp(1.3rem, 3.8vh, 2.2rem); padding: 2px 12px; }
+            .ch-body.solving .ch-eq .num { height: clamp(44px, 8vh, 72px); font-size: clamp(1.8rem, 5vh, 2.8rem); }
+            .ch-body.solving .ch-choice { min-height: clamp(42px, 7.5vh, 64px); font-size: clamp(1.5rem, 4.2vh, 2.3rem); }
+            .ch-body.solving .ch-next { padding: 6px 34px; font-size: clamp(1.1rem, 2.6vh, 1.5rem); }
+            .ch-body.solving .ch-next-row { margin-top: 0; }
+        }
+        /* 全班小白板模式的兩顆按鈕 */
+        .ch-wb-row { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(10px, 1.6vw, 22px); }
+        .ch-wb-btn { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: clamp(46px, 8.5vh, 68px); font-family: inherit; font-weight: 900; font-size: clamp(1.1rem, 2.8vh, 1.6rem); border: 2.5px solid var(--p-ink); border-radius: 20px; background: #FFFBEA; color: var(--p-ink); box-shadow: 0 3.5px 0 var(--p-line); cursor: pointer; }
+        .ch-wb-btn.reveal { background: #FCE9B8; border-color: #F2C46D; color: #7A4F0C; box-shadow: 0 3.5px 0 #F2C46D; }
+        .ch-wb-btn.done { background: #E4F0D6; }
+        .ch-wb-btn:disabled { opacity: .6; cursor: default; }
+        .ch-wb-btn:active { transform: translateY(2px); }
+
+        #chFinish { padding-top: 22px; }
+        #chFinish .fin-title { padding-top: 4px; line-height: 1.5; }
+
+        @keyframes storyBtnFlash { 0%,100% { background:#FFF8E1; box-shadow:0 5px 0 var(--p-ink),0 0 0 0 rgba(230,176,62,0); transform:scale(1); } 50% { background:#FFD966; box-shadow:0 5px 0 var(--p-ink),0 0 0 10px rgba(230,176,62,.5); transform:scale(1.03); } }
+        #chResultModal #chResStory.flash { animation: storyBtnFlash .9s ease-in-out infinite; }
+
+        @media (min-width: 861px) {
+            #finStep1 { gap: clamp(8px, 1.8vh, 18px); margin: auto 0; }
+            #finStep1 .fin-title { font-size: clamp(2rem, 4.4vh, 2.6rem); }
+            #finStep1 .fin-tip { font-size: clamp(1.2rem, 2.5vh, 1.5rem); }
+            #finStep1 .fin-chips { justify-content: center; gap: 12px; }
+            #finStep1 .fin-chip { font-size: clamp(1.25rem, 2.7vh, 1.6rem); padding: 4px 20px; }
+            #finStep1 .fin-eq { font-size: clamp(2.2rem, 5.6vh, 3.2rem); }
+            #finStep1 .fin-example { font-size: clamp(1.25rem, 2.7vh, 1.6rem); padding: 10px 20px; }
+            #finStep1 .fin-four .box { padding: 8px 14px; font-size: clamp(1rem, 2.2vh, 1.3rem); }
+            #finStep1 .fin-four .box > b { font-size: clamp(1.4rem, 3vh, 1.8rem); }
+            #finStep1 .fin-remind { font-size: clamp(1.15rem, 2.5vh, 1.5rem); text-align: center; }
+            #finStep1 .fin-btns .ch-next { font-size: clamp(1.3rem, 2.9vh, 1.7rem); padding: 10px 32px; }
+        }
+
+        .sr-head { justify-content: flex-end; }
+        @media (min-width: 861px) {
+            #finStep2 { gap: clamp(12px, 2.4vh, 24px); margin: auto 0; }
+            #finStep2 .fin-title { font-size: clamp(2rem, 4.4vh, 2.6rem); }
+            #finStep2 .fin-rate { padding: 14px 26px; gap: 10px; }
+            #finStep2 .sr-who { font-size: clamp(1.15rem, 2.6vh, 1.5rem); }
+            #finStep2 .sr-rater { padding: 4px 20px; font-size: clamp(1.1rem, 2.4vh, 1.4rem); }
+            #finStep2 .sr-row { padding: 14px 0; }
+            #finStep2 .sr-q > b { font-size: clamp(1.5rem, 3.4vh, 2rem); }
+            #finStep2 .sr-q > span { font-size: clamp(1.15rem, 2.6vh, 1.5rem); }
+            #finStep2 .sr-btns { gap: 14px; }
+            #finStep2 .sr-btn { padding: 8px 26px; font-size: clamp(1.2rem, 2.8vh, 1.6rem); border-radius: 18px; }
+            #finStep2 .sr-rubric { font-size: 1.05rem; }
+            #finStep2 .fin-btns .ch-next { font-size: clamp(1.3rem, 2.9vh, 1.7rem); padding: 10px 28px; }
+        }
+
+        @media (min-width: 861px) and (max-height: 780px) {
+            #finStep2 .fin-rate { padding: 8px 20px; gap: 4px; }
+            #finStep2 .sr-row { padding: 6px 0; }
+            #finStep2 .sr-btn { padding: 4px 18px; }
+            #finStep2 .sr-q > b { font-size: 1.3rem; }
+            #finStep2 .sr-q > span { font-size: 1.05rem; }
+            #finStep2 { gap: 8px; }
+        }
+
+        @media (min-width: 861px) {
+            #finStep2 .sr-row { flex-wrap: nowrap; }
+            #finStep2 .sr-q { flex: 1 1 auto; min-width: 0; }
+            #finStep2 .sr-btns { flex: none; }
+            #finStep2 .sr-q > b { font-size: clamp(1.3rem, 3vh, 1.8rem); }
+            #finStep2 .sr-btn { padding: 6px 16px; font-size: clamp(1.1rem, 2.5vh, 1.45rem); }
+        }
+
+        #finStep1 .fin-four .box { text-align: center; }
+        #finStep1 .fin-four .box > b { font-size: clamp(1.5rem, 3.4vh, 2.1rem); }
+
+        @media (min-width: 861px) {
+            #finStep2 .sr-q > b { font-size: clamp(1.5rem, 3.4vh, 2.1rem); }
+            #finStep2 .sr-row { padding: 18px 0; }
+        }
+        @media (min-width: 861px) and (max-height: 780px) { #finStep2 .sr-row { padding: 10px 0; } }
+
+        .ch-visual .sc { display: inline-block; width: 1.05em; height: 1.05em; border-radius: 50%; border: .16em solid #5E7F3A; background: #fff; margin: 0 .12em; vertical-align: middle; box-sizing: border-box; }
+        .ch-visual .grp.alt .sc { border-color: #D9453A; }
+        .ch-visual .grp { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; }
+        .ch-visual { gap: clamp(28px, 6vw, 72px); }
+        .ch-visual .gone .sc { opacity: .35; border-style: dashed; }
+        .ch-visual .need .sc { border-style: dashed; opacity: .5; }
+        .ch-visual .cmp .cc .sc { margin: 0; }
+        .ch-visual .cmp { column-gap: 6px; }
+
+        .ch-visual .gone { opacity: 1; filter: none; display: inline-flex; flex-wrap: wrap; align-items: center; }
+        .ch-visual .gone .sc { position: relative; opacity: 1; border-style: solid; border-color: #D9453A; background: #FFE9E6; }
+        .ch-visual .gone .sc::after { content: ""; position: absolute; left: 50%; top: -22%; width: .2em; height: 144%; background: #D9453A; border-radius: 2px; transform: translateX(-50%) rotate(45deg); }
+        .ch-visual .sc { border-width: .17em; }
+        .ch-visual .sc { width: 1.35em; height: 1.35em; margin: 0 .16em; }
+
+        .ch-eq.zv { display: grid; grid-template-columns: auto auto auto auto auto; justify-content: center; align-items: center; column-gap: 12px; row-gap: 10px; }
+        .ch-eq.zv .vg { justify-self: center; display: flex; flex-wrap: wrap; justify-content: center; max-width: 16em; font-size: clamp(1.2rem, 3.4vh, 1.9rem); line-height: 1.3; }
+        .ch-eq.zv .sc { display: inline-block; width: 1.35em; height: 1.35em; border-radius: 50%; border: .17em solid #5E7F3A; background: #fff; margin: .1em .16em; box-sizing: border-box; }
+        .ch-eq.zv .g2 .sc { border-color: #D9453A; }
+        @media (max-width: 860px) { .ch-eq.zv { column-gap: 6px; } .ch-eq.zv .vg { max-width: 7.5em; font-size: 1.3rem; } }
+
+        .ch-eq.zv .vg { max-width: 9.5em; font-size: clamp(1.9rem, 5.6vh, 3.2rem); }
+        .ch-visual { font-size: clamp(1.9rem, 5.6vh, 3.2rem); }
+        .ch-visual .cmp { font-size: clamp(1.9rem, 5.6vh, 3rem); }
+        @media (max-width: 860px) { .ch-eq.zv .vg { font-size: 1.7rem; max-width: 6.8em; } .ch-visual { font-size: 1.7rem; } }
+        .ch-eq.zv > .num, .ch-eq.zv > .op { justify-self: center; }
+
+        @media (max-width: 860px) {
+            .ch-visual .cmp { font-size: min(2.2rem, calc((100vw - 100px - var(--n) * 6px) / (var(--n) * 1.7))); }
+            .ch-visual .cmp .tag { font-size: .72rem; min-width: 3.2em; }
+        }
+
+        .ch-eq.zv .vg { font-size: clamp(1.45rem, 4.2vh, 2.4rem); max-width: 12em; }
+        .ch-visual { font-size: clamp(1.45rem, 4.2vh, 2.4rem); }
+        .ch-visual .cmp { font-size: clamp(1.45rem, 4.2vh, 2.25rem); }
+        @media (max-width: 860px) {
+            .ch-eq.zv .vg { font-size: 1.3rem; max-width: 8em; }
+            .ch-visual { font-size: 1.3rem; }
+            .ch-visual .cmp { font-size: min(1.65rem, calc((100vw - 100px - var(--n) * 6px) / (var(--n) * 1.7))); }
+        }
+
+        .ch-eq.zv .vg, .ch-visual .grp { display: grid; grid-template-columns: repeat(5, auto); justify-content: center; justify-items: center; align-items: center; max-width: none; }
+        .ch-eq.zv .vg { align-self: start; }
+        .ch-visual .grp .gone { display: contents; }
+        .ch-visual .grp .need { display: contents; }
+
+        /* 主畫面只保留下方的教學模式設定；進入各畫面後上方切換仍保留 */
+        body:has(#lobbyScreen:not(.hidden)) .top-controls .teaching-mode-card { display: none !important; }
+
+        @media (min-width: 861px) {
+            #lobbyScreen .portal-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+            #lobbyScreen .pt-main { font-size: clamp(1.6rem, min(5.6vh, 2.7vw), 3rem); letter-spacing: .03em; }
+        }
+
+        /* 比較型減法：不劃掉，改由前面開始一個接一個連線；配對的綠色，剩下的在後面用金黃色 */
+        .cmp-grid .slash-overlay-svg { display: none !important; }
+        .cmp-grid .sub-unit-cell.crossed-out { background-color: #E4F1DF; border-color: var(--sage-main); }
+        .cmp-grid .sub-unit-cell.crossed-out .unit-inner { opacity: 1; filter: none; transform: none; }
+        .cmp-grid .sub-unit-cell.crossed-out .symbol-circle { border-color: var(--sage-main); background-color: #fff; }
+        .cmp-grid .sub-unit-cell.remaining-highlight { background-color: #FFE08A; border-color: #E0A81E; box-shadow: 0 0 0 3px rgba(224,168,30,.45); }
+        .cmp-grid .cmp-line { border-left-color: transparent; }
+        .cmp-grid .cmp-line.on { border-left-color: var(--rose-main); }
+        .cmp-grid .cmp-ref.matched { background-color: #E4F1DF; border-color: var(--sage-main); }
+
+        @media (min-width: 861px) {
+            .stage-status-bar .status-pill { font-size: clamp(1.35rem, 3vh, 1.9rem); padding: 8px 22px; line-height: 1.5; }
+        }
+
+        .visual-arena:has(> .total-stage-card) { justify-content: flex-start; padding-top: 6px; }
+
+        .hint-btn.eq.sub.inline-eq { transform: translateY(-50%); }
+        .hint-btn.eq.sub.inline-eq:active { transform: translateY(calc(-50% + 3px)); }
+
+        .hint-btn.eq.sub.inline-eq { white-space: nowrap; }
+        @media (max-width: 860px) { .hint-btn.eq.sub.inline-eq { padding: 6px 12px; font-size: 1rem; border-radius: 16px; } }
+
+        .stage-status-bar { flex-wrap: wrap; max-width: 100%; box-sizing: border-box; }
+        .stage-status-bar .status-pill { max-width: 100%; box-sizing: border-box; white-space: normal; text-align: center; line-height: 1.6; border-radius: 26px; font-size: clamp(1rem, min(2.5vh, 2vw), 1.7rem); padding: 6px 18px; }
+        @media (max-width: 860px) { .stage-status-bar .status-pill { font-size: .9rem; padding: 4px 12px; } }
+
+        .stage-status-bar { flex-wrap: nowrap; justify-content: space-between; gap: 10px; }
+        .stage-status-bar .status-pill { white-space: nowrap; max-width: none; flex: 0 1 auto; min-width: 0; font-size: clamp(.95rem, min(2.4vh, 1.9vw), 1.6rem); padding: 6px 16px; }
+        @media (max-width: 860px) { .stage-status-bar .status-pill { font-size: .8rem; padding: 4px 10px; } }
+
+        @media (max-width: 860px) { .stage-status-bar { flex-wrap: wrap; justify-content: center; } .stage-status-bar .status-pill { white-space: normal; max-width: 100%; } }
+
+
+        @media (min-width:861px){
+          body:has(#lobbyScreen:not(.hidden)) .top-left-group{flex:1;min-width:0}
+          body:has(#lobbyScreen:not(.hidden)) #lobbyBrandGroup{flex:1;justify-content:center;position:relative}
+          body:has(#lobbyScreen:not(.hidden)) #lobbyBrandGroup .grade-pill{position:absolute;left:0;top:50%;transform:translateY(-50%)}
+          body:has(#lobbyScreen:not(.hidden)) #appTitleZhuyin{text-align:center;padding:0 150px}
+        }
+
+        @media (min-width:861px){
+          body:has(#lobbyScreen:not(.hidden)) .top-nav-row{position:relative}
+          body:has(#lobbyScreen:not(.hidden)) #lobbyBrandGroup{position:static;justify-content:flex-start}
+          body:has(#lobbyScreen:not(.hidden)) #lobbyBrandGroup .grade-pill{position:static;transform:none}
+          body:has(#lobbyScreen:not(.hidden)) #appTitleZhuyin{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:0;text-align:center}
+        }
+
+        #lobbyScreen .pt-main { font-size: clamp(1.2rem, min(4.2vh, 2.03vw), 2.25rem); }
+        @media (max-width: 860px) { #lobbyScreen .pt-main { font-size: 1.15rem; } }
+
+        .stage-status-bar .status-pill { display: block; line-height: 1.6; }
+        @media (min-width: 861px) {
+            .stage-status-bar .status-pill { display: block; white-space: normal; line-height: 1.5; flex: 0 1 auto; font-size: clamp(.85rem, min(2.4vh, 1.6vw), 1.6rem); padding: 6px 14px; border-radius: 22px; text-align: center; }
+        }
+
+        @media (max-width: 560px) {
+            #chFinish .sr-btns { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+            #chFinish .sr-btn { font-size: .74rem; padding: 4px 0; white-space: normal; text-align: center; line-height: 1.5; min-width: 0; }
+        }
+
+        /* 綜合考驗完成視窗（個人闖關有成績時）：平板、電腦改成左右兩欄，整個視窗放得下、不必捲動 */
+        @media (min-width: 861px) {
+            #chResultModal .modal-box:has(.modal-perf) {
+                max-width: min(1040px, 94vw);
+                display: grid;
+                grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+                grid-template-rows: auto auto auto 1fr;
+                grid-template-areas: "santa perf" "title perf" "text perf" "btns perf";
+                column-gap: 24px;
+                align-items: start;
+                padding: 24px 28px;
+            }
+            #chResultModal .modal-box:has(.modal-perf) .modal-santa-row { grid-area: santa; }
+            #chResultModal .modal-box:has(.modal-perf) .modal-title { grid-area: title; margin: 2px 0 6px; font-size: clamp(1.3rem, 3.2vh, 1.65rem); }
+            #chResultModal .modal-box:has(.modal-perf) .modal-text { grid-area: text; margin-bottom: 12px; font-size: clamp(1rem, 2.5vh, 1.15rem); line-height: 1.6; }
+            #chResultModal .modal-box:has(.modal-perf) .modal-perf { grid-area: perf; align-self: center; margin: 0; }
+            #chResultModal .modal-box:has(.modal-perf) .modal-btn-group { grid-area: btns; align-self: end; }
+        }
+
+        #chResultModal .modal-title { text-wrap: balance; }
+        #chResultModal .modal-title .zy-word { white-space: nowrap; }
+
+        /* 手機：加法/合併題的圓圈＋算式整排縮到一個畫面寬，算式的「？」不再被擠出右邊 */
+        @media (max-width: 560px) {
+            .ch-eq.zv { column-gap: 4px; max-width: 100%; box-sizing: border-box; }
+            .ch-eq.zv .vg { font-size: max(10px, calc((100vw - 190px) / 16.7)); max-width: none; }
+            .ch-eq.zv .sc { margin: .1em .12em; }
+            .ch-eq.zv > .num { min-width: 46px; height: 48px; font-size: 1.5rem; }
+            .ch-eq.zv > .op { font-size: 1.3rem; }
+        }
+
+        @media (max-width: 560px) {
+            .ch-wb-row { grid-template-columns: 1fr; gap: 8px; }
+            .ch-wb-btn { min-height: 52px; font-size: 1.15rem; white-space: nowrap; }
         }
     </style>
 </head>
@@ -2961,7 +3573,7 @@
         <div class="portal-grid">
             <div class="portal-card add-portal" id="enterAddBtn" role="button" tabindex="0">
                 <div class="portal-icon-circle">＋</div>
-                <div class="portal-title" id="portalAddTitleZhuyin">聖誕禮物加法練習</div>
+                <div class="portal-title" id="portalAddTitleZhuyin">聖誕禮物 加法練習</div>
                 <div class="portal-desc" id="portalAddDescZhuyin">把禮物合起來，數一數總共有幾個！包含數物品、畫圈圈、算橫式三關。</div>
                 <div class="portal-enter-pill">
                     <span>🎄</span>
@@ -2976,6 +3588,16 @@
                 <div class="portal-enter-pill">
                     <span>🎁</span>
                     <span id="portalSubCtaZhuyin">進入減法練習 ➔</span>
+                </div>
+            </div>
+
+            <div class="portal-card challenge-portal" id="enterChallengeBtn" role="button" tabindex="0">
+                <div class="portal-icon-circle">★</div>
+                <div class="portal-title" id="portalChTitleZhuyin">耶誕市集綜合考驗</div>
+                <div class="portal-desc" id="portalChDescZhuyin">逛耶誕市集！加減綜合故事題，先判斷要加還是減，再解題，最後還能編故事。</div>
+                <div class="portal-enter-pill">
+                    <span>⭐</span>
+                    <span id="portalChCtaZhuyin">進入綜合考驗 ➔</span>
                 </div>
             </div>
         </div>
@@ -3000,6 +3622,40 @@
          - 第二列 (Row 2): 闖關三關獨立寬列
          - 第三列 (Row 3): 雪橇進度軌道（左）＋ 數字範圍（右）
          ========================================================================== -->
+    <!-- 畫面：綜合考驗（加減綜合故事題＋故事延伸創作） -->
+    <section class="challenge-screen hidden" id="challengeScreen" aria-label="綜合考驗">
+        <div class="ch-play" id="chPlay">
+            <div class="ch-side">
+                <svg class="ch-santa-svg" viewBox="-4 -4 216 262" aria-hidden="true">
+                    <path d="M34 238 C34 208 174 208 174 238 L184 334 Q104 354 24 334 Z" fill="#B4675B" stroke="#8A4A41" stroke-width="4" stroke-linejoin="round"/>
+                    <path d="M38 138 C28 -6 180 -6 170 138 Z" fill="#B4675B" stroke="#8A4A41" stroke-width="4" stroke-linejoin="round"/>
+                    <path d="M34 140 C26 52 182 52 174 140" fill="none" stroke="#E6DDCB" stroke-width="29" stroke-linecap="round"/>
+                    <path d="M34 140 C26 52 182 52 174 140" fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round"/>
+                    <use href="#beardShapes" fill="#E6DDCB" stroke="#E6DDCB" stroke-width="7" stroke-linejoin="round"/>
+                    <path d="M46 148 C40 70 164 70 162 148 Z" fill="#FBE7E1"/>
+                    <use href="#beardShapes" fill="#FFFFFF"/>
+                    <circle cx="72" cy="142" r="17" fill="#D9776B"/><circle cx="136" cy="142" r="17" fill="#D9776B"/>
+                    <circle cx="86" cy="112" r="5.5" fill="#2E2623"/><circle cx="84.5" cy="110.3" r="1.8" fill="#FFFFFF"/>
+                    <circle cx="122" cy="112" r="5.5" fill="#2E2623"/><circle cx="120.5" cy="110.3" r="1.8" fill="#FFFFFF"/>
+                    <circle cx="104" cy="136" r="11" fill="#D9776B"/>
+                    <path d="M91 156 Q104 169 117 156" fill="none" stroke="#2E2623" stroke-width="4.5" stroke-linecap="round"/>
+                    <circle cx="86" cy="36" r="15" fill="#D9776B" stroke="#8A4A41" stroke-width="3"/><circle cx="82" cy="32" r="5" fill="#EBA59B"/>
+                </svg>
+                <div class="ch-bubble" id="chSanta"></div>
+            </div>
+            <div class="ch-body" id="chBody">
+                <div class="ch-top">
+                    <div class="ch-progress" id="chProgress"></div>
+                    <div class="ch-legend" id="chLegend"></div>
+                </div>
+                <div class="ch-story" id="chStory"></div>
+                <div class="ch-step" id="chStep"></div>
+                <div class="ch-area" id="chArea"></div>
+            </div>
+        </div>
+        <div class="ch-finish hidden" id="chFinish"></div>
+    </section>
+
     <div class="practice-screen theme-add hidden" id="practiceScreen">
         <!-- 第二列：闖關三關獨立寬列 (Row 2: Dedicated Wide Row for 3 Learning Stages) -->
         <div class="stage-row-card">
@@ -3217,6 +3873,7 @@
             <h2 class="modal-title" id="modalTitleZhuyin">太厲害了！禮物送到聖誕樹囉！</h2>
             <p class="modal-text" id="modalTextZhuyin">你完成了今天的數學挑戰！</p>
             <p class="modal-stage-hint" id="modalStageHintZhuyin"></p>
+            <div class="modal-perf hidden" id="modalPerf"></div>
             <div class="modal-btn-group">
                 <button type="button" class="big-cta-btn btn-pick-stage" id="btnPickStage" style="grid-column: 1 / -1;">
                     <span>🎯</span>
@@ -3244,7 +3901,7 @@
          * ==========================================================================
          */
         const ZHUYIN_MAP = {
-            "聖": ["ㄕㄥ", "ˋ"], "誕": ["ㄉㄢ", "ˋ"], "老": ["ㄌㄠ", "ˇ"], "公": ["ㄍㄨㄥ", ""],
+            "聖": ["ㄕㄥ", "ˋ"], "誕": ["ㄉㄢ", "ˋ"], "耶": ["ㄧㄝ", "ˊ"], "老": ["ㄌㄠ", "ˇ"], "公": ["ㄍㄨㄥ", ""],
             "的": ["˙ㄉㄜ", "light"], "以": ["ㄧ", "ˇ"], "內": ["ㄋㄟ", "ˋ"], "加": ["ㄐㄧㄚ", ""],
             "減": ["ㄐㄧㄢ", "ˇ"], "法": ["ㄈㄚ", "ˇ"], "大": ["ㄉㄚ", "ˋ"], "冒": ["ㄇㄠ", "ˋ"],
             "險": ["ㄒㄧㄢ", "ˇ"], "全": ["ㄑㄩㄢ", "ˊ"], "班": ["ㄅㄢ", ""], "小": ["ㄒㄧㄠ", "ˇ"],
@@ -3327,30 +3984,200 @@
             "桌": ["ㄓㄨㄛ", ""],
             "爸": ["ㄅㄚ", "ˋ"],
             "讀": ["ㄉㄨ", "ˊ"],
-            "就": ["ㄐㄧㄡ", "ˋ"]
+            "就": ["ㄐㄧㄡ", "ˋ"],
+            "綜": ["ㄗㄨㄥ", "ˋ"],
+            "考": ["ㄎㄠ", "ˇ"],
+            "驗": ["ㄧㄢ", "ˋ"],
+            "故": ["ㄍㄨ", "ˋ"],
+            "事": ["ㄕ", "ˋ"],
+            "判": ["ㄆㄢ", "ˋ"],
+            "斷": ["ㄉㄨㄢ", "ˋ"],
+            "解": ["ㄐㄧㄝ", "ˇ"],
+            "最": ["ㄗㄨㄟ", "ˋ"],
+            "能": ["ㄋㄥ", "ˊ"],
+            "編": ["ㄅㄧㄢ", ""],
+            "誰": ["ㄕㄟ", "ˊ"],
+            "時": ["ㄕ", "ˊ"],
+            "候": ["ㄏㄡ", "ˋ"],
+            "地": ["ㄉㄧ", "ˋ"],
+            "節": ["ㄐㄧㄝ", "ˊ"],
+            "那": ["ㄋㄚ", "ˋ"],
+            "狐": ["ㄏㄨ", "ˊ"],
+            "狸": ["ㄌㄧ", "ˊ"],
+            "校": ["ㄒㄧㄠ", "ˋ"],
+            "操": ["ㄘㄠ", ""],
+            "場": ["ㄔㄤ", "ˇ"],
+            "手": ["ㄕㄡ", "ˇ"],
+            "乾": ["ㄍㄢ", ""],
+            "步": ["ㄅㄨ", "ˋ"],
+            "找": ["ㄓㄠ", "ˇ"],
+            "生": ["ㄕㄥ", ""],
+            "鍵": ["ㄐㄧㄢ", "ˋ"],
+            "句": ["ㄐㄩ", "ˋ"],
+            "東": ["ㄉㄨㄥ", ""],
+            "西": ["˙ㄒㄧ", "light"],
+            "兩": ["ㄌㄧㄤ", "ˇ"],
+            "圖": ["ㄊㄨ", "ˊ"],
+            "平": ["ㄆㄧㄥ", "ˊ"],
+            "安": ["ㄢ", ""],
+            "夜": ["ㄧㄝ", "ˋ"],
+            "晚": ["ㄨㄢ", "ˇ"],
+            "兔": ["ㄊㄨ", "ˋ"],
+            "裡": ["ㄌㄧ", "ˇ"],
+            "果": ["ㄍㄨㄛ", "ˇ"],
+            "星": ["ㄒㄧㄥ", ""],
+            "期": ["ㄑㄧ", "ˊ"],
+            "早": ["ㄗㄠ", "ˇ"],
+            "熊": ["ㄒㄩㄥ", "ˊ"],
+            "吃": ["ㄔ", ""],
+            "松": ["ㄙㄨㄥ", ""],
+            "鼠": ["ㄕㄨ", "ˇ"],
+            "延": ["ㄧㄢ", "ˊ"],
+            "伸": ["ㄕㄣ", ""],
+            "創": ["ㄔㄨㄤ", "ˋ"],
+            "作": ["ㄗㄨㄛ", "ˋ"],
+            "藏": ["ㄘㄤ", "ˊ"],
+            "四": ["ㄙ", "ˋ"],
+            "祕": ["ㄇㄧ", "ˋ"],
+            "密": ["ㄇㄧ", "ˋ"],
+            "己": ["ㄐㄧ", "ˇ"],
+            "說": ["ㄕㄨㄛ", ""],
+            "同": ["ㄊㄨㄥ", "ˊ"],
+            "聽": ["ㄊㄧㄥ", ""],
+            "例": ["ㄌㄧ", "ˋ"],
+            "醒": ["ㄒㄧㄥ", "ˇ"],
+            "午": ["ㄨ", "ˇ"],
+            "園": ["ㄩㄢ", "ˊ"],
+            "課": ["ㄎㄜ", "ˋ"],
+            "企": ["ㄑㄧ", "ˋ"],
+            "鵝": ["ㄜ", "ˊ"],
+            "心": ["ㄒㄧㄣ", ""],
+            "撿": ["ㄐㄧㄢ", "ˇ"],
+            "支": ["ㄓ", ""],
+            "顆": ["ㄎㄜ", ""],
+            "蘋": ["ㄆㄧㄥ", "ˊ"],
+            "雙": ["ㄕㄨㄤ", ""],
+            "片": ["ㄆㄧㄢ", "ˋ"],
+            "塊": ["ㄎㄨㄞ", "ˋ"],
+            "蛋": ["ㄉㄢ", "ˋ"],
+            "糕": ["ㄍㄠ", ""],
+            "份": ["ㄈㄣ", "ˋ"],
+            "弄": ["ㄋㄨㄥ", "ˋ"],
+            "丟": ["ㄉㄧㄡ", ""],
+            "棵": ["ㄎㄜ", ""],
+            "根": ["ㄍㄣ", ""],
+            "精": ["ㄐㄧㄥ", ""],
+            "熟": ["ㄕㄡ", "ˊ"],
+            "計": ["ㄐㄧ", "ˋ"],
+            "很": ["ㄏㄣ", "ˇ"],
+            "評": ["ㄆㄧㄥ", "ˊ"],
+            "規": ["ㄍㄨㄟ", ""],
+            "每": ["ㄇㄟ", "ˇ"],
+            "分": ["ㄈㄣ", ""],
+            "錯": ["ㄘㄨㄛ", "ˋ"],
+            "誤": ["ㄨ", "ˋ"],
+            "輪": ["ㄌㄨㄣ", "ˊ"],
+            "基": ["ㄐㄧ", ""],
+            "礎": ["ㄔㄨ", "ˇ"],
+            "待": ["ㄉㄞ", "ˋ"],
+            "強": ["ㄑㄧㄤ", "ˊ"],
+            "些": ["ㄒㄧㄝ", ""],
+            "更": ["ㄍㄥ", "ˋ"],
+            "做": ["ㄗㄨㄛ", "ˋ"],
+            "標": ["ㄅㄧㄠ", ""],
+            "可": ["ㄎㄜ", "ˇ"],
+            "比": ["ㄅㄧ", "ˇ"],
+            "添": ["ㄊㄧㄢ", ""],
+            "型": ["ㄒㄧㄥ", "ˊ"],
+            "集": ["ㄐㄧ", "ˊ"],
+            "紅": ["ㄏㄨㄥ", "ˊ"],
+            "併": ["ㄅㄧㄥ", "ˋ"],
+            "差": ["ㄔㄚ", ""],
+            "較": ["ㄐㄧㄠ", "ˋ"],
+            "段": ["ㄉㄨㄢ", "ˋ"],
+            "講": ["ㄐㄧㄤ", "ˇ"],
+            "銀": ["ㄧㄣ", "ˊ"],
+            "闆": ["ㄅㄢ", "ˇ"],
+            "市": ["ㄕ", "ˋ"],
+            "裝": ["ㄓㄨㄤ", ""],
+            "飾": ["ㄕ", "ˋ"],
+            "攤": ["ㄊㄢ", ""],
+            "貨": ["ㄏㄨㄛ", "ˋ"],
+            "掛": ["ㄍㄨㄚ", "ˋ"],
+            "擺": ["ㄅㄞ", "ˇ"],
+            "店": ["ㄉㄧㄢ", "ˋ"],
+            "員": ["ㄩㄢ", "ˊ"],
+            "賣": ["ㄇㄞ", "ˋ"],
+            "客": ["ㄎㄜ", "ˋ"],
+            "買": ["ㄇㄞ", "ˇ"],
+            "訂": ["ㄉㄧㄥ", "ˋ"],
+            "逛": ["ㄍㄨㄤ", "ˋ"],
+            "接": ["ㄐㄧㄝ", ""],
+            "單": ["ㄉㄢ", ""],
+            "情": ["ㄑㄧㄥ", "ˊ"],
+            "境": ["ㄐㄧㄥ", "ˋ"],
+            "符": ["ㄈㄨ", "ˊ"],
+            "怎": ["ㄗㄣ", "ˇ"],
+            "因": ["ㄧㄣ", ""],
+            "補": ["ㄅㄨ", "ˇ"],
+            "閃": ["ㄕㄢ", "ˇ"],
+            "爍": ["ㄕㄨㄛ", "ˋ"],
+            "連": ["ㄌㄧㄢ", "ˊ"],
+            "複": ["ㄈㄨ", "ˋ"],
+            "製": ["ㄓ", "ˋ"],
+            "紀": ["ㄐㄧ", "ˋ"],
+            "錄": ["ㄌㄨ", "ˋ"],
+            "檢": ["ㄐㄧㄢ", "ˇ"],
+            "查": ["ㄔㄚ", "ˊ"],
+            "需": ["ㄒㄩ", ""]
         };
 
         const PHRASE_OVERRIDES = [
-            { phrase: "一個", map: { "一": ["ㄧ", "ˊ"] } },
-            { phrase: "數量", map: { "數": ["ㄕㄨ", "ˋ"] } },
-            { phrase: "不會", map: { "不": ["ㄅㄨ", "ˊ"] } },
-            { phrase: "不剩", map: { "不": ["ㄅㄨ", "ˊ"] } },
+            { phrase: "評量", map: { "量": ["ㄌㄧㄤ", "ˊ"] } },
+            { phrase: "爸爸", indexMap: { 1: ["˙ㄅㄚ", "light"] } },
+            { phrase: "媽媽", indexMap: { 1: ["˙ㄇㄚ", "light"] } },
             { phrase: "老公公", indexMap: { 2: ["˙ㄍㄨㄥ", "light"] } },
-            { phrase: "個人", map: { "個": ["ㄍㄜ", "ˋ"] } },
-            { phrase: "個人的個", map: { "個": ["ㄍㄜ", "ˋ"] } },
-            { phrase: "哪一種", map: { "一": ["ㄧ", "ˋ"] } },
-            { phrase: "下一題", map: { "一": ["ㄧ", "ˋ"] } },
-            { phrase: "一共", map: { "一": ["ㄧ", "ˊ"] } },
+            { phrase: "個人闖", map: { "個": ["ㄍㄜ", "ˋ"] } },
+            { phrase: "個人模", map: { "個": ["ㄍㄜ", "ˋ"] } },
+            { phrase: "的數減", map: { "數": ["ㄕㄨ", "ˋ"] } },
+            { phrase: "的數喔", map: { "數": ["ㄕㄨ", "ˋ"] } },
+            { phrase: "星星", indexMap: { 1: ["˙ㄒㄧㄥ", "light"] } },
+            { phrase: "一年級", map: { "一": ["ㄧ", ""] } },
+            { phrase: "因為", map: { "為": ["ㄨㄟ", "ˋ"] } },
+            { phrase: "得分", map: { "得": ["ㄉㄜ", "ˊ"] } },
             { phrase: "唱數", map: { "數": ["ㄕㄨ", "ˋ"] } },
             { phrase: "數字", map: { "數": ["ㄕㄨ", "ˋ"] } },
+            { phrase: "數量", map: { "數": ["ㄕㄨ", "ˋ"] } },
+            { phrase: "數學", map: { "數": ["ㄕㄨ", "ˋ"] } },
             { phrase: "被減數", map: { "數": ["ㄕㄨ", "ˋ"] } },
             { phrase: "減數", map: { "數": ["ㄕㄨ", "ˋ"] } },
-            { phrase: "加數", map: { "數": ["ㄕㄨ", "ˋ"] } },
-            { phrase: "數學", map: { "數": ["ㄕㄨ", "ˋ"] } }
+            { phrase: "加數", map: { "數": ["ㄕㄨ", "ˋ"] } }
         ];
 
+        /* 「一」「不」的變調（依國語注音規則）：
+           一：單用或在詞句末尾讀陰平ㄧ；在去聲(ˋ)字前讀陽平ㄧˊ；在陰平、陽平、上聲字前讀去聲ㄧˋ
+               （重疊動詞「動一動」「聞一聞」也照此規則，依後一字的聲調）；序數（第一、一年級）維持ㄧ。
+           不：在去聲(ˋ)字前讀ㄅㄨˊ，其餘維持ㄅㄨˋ。 */
+        function sandhiEntry(text, idx) {
+            const ch = text[idx];
+            const next = text[idx + 1], prev = text[idx - 1];
+            const nEntry = next ? ZHUYIN_MAP[next] : null;
+            const nTone = nEntry ? nEntry[1] : null;
+            if (ch === "不") return [ "ㄅㄨ", nTone === "ˋ" ? "ˊ" : "ˋ" ];
+            if (ch === "一") {
+                if (!nEntry || prev === "第" || /[0-9]/.test(prev || "")) return [ "ㄧ", "" ];
+                if (nTone === "ˋ" || next === "個") return [ "ㄧ", "ˊ" ];
+                if (nTone === "light") return [ "ㄧ", "" ];
+                return [ "ㄧ", "ˋ" ];
+            }
+            return null;
+        }
+
         function formatSingleCharZhuyin(ch, entry) {
-            if (!entry) return ch;
+            if (!entry) {
+                // 數字、英文、標點：用同樣的行高與對齊包起來，避免和國字大小、高度不一
+                return /[0-9A-Za-z，。！？：；、「」『』～〜＋－＝×÷()（）]/.test(ch) ? `<span class="zy-plain">${ch}</span>` : ch;
+            }
             const [zy, tone] = entry;
             let boxInner = "";
             let boxClass = "zy-box";
@@ -3395,7 +4222,7 @@
                     idx += matchedPhrase.phrase.length;
                 } else {
                     const ch = text[idx];
-                    out += formatSingleCharZhuyin(ch, ZHUYIN_MAP[ch]);
+                    out += formatSingleCharZhuyin(ch, sandhiEntry(text, idx) || ZHUYIN_MAP[ch]);
                     idx++;
                 }
             }
@@ -3410,7 +4237,7 @@
         const CHRISTMAS_ITEMS = [
             {
                 id: "sock",
-                name: "聖誕襪",
+                name: "聖誕襪", unit: "雙", pair: ["紅色", "綠色"], base: "聖誕襪",
                 svg: `<svg class="item-svg" viewBox="0 0 64 64" width="38" height="38">
                         <path d="M24 10 H44 V36 C44 48 34 54 20 54 C12 54 8 48 10 41 C12 35 20 34 24 32 Z" fill="#C97A6B" stroke="#9F5244" stroke-width="3"/>
                         <rect x="21" y="8" width="26" height="10" rx="5" fill="#FFFFFF" stroke="#7FA89B" stroke-width="2.5"/>
@@ -3419,7 +4246,7 @@
             },
             {
                 id: "ginger",
-                name: "薑餅人",
+                name: "薑餅人", unit: "個", pair: ["大", "小"], base: "薑餅人",
                 svg: `<svg class="item-svg" viewBox="0 0 64 64" width="38" height="38">
                         <circle cx="32" cy="18" r="11" fill="#C68B59" stroke="#8C5A32" stroke-width="2.5"/>
                         <path d="M14 32 H50 M24 32 L20 54 M40 32 L44 54 M24 30 H40 V44 H24 Z" stroke="#8C5A32" stroke-width="9" stroke-linecap="round" fill="none"/>
@@ -3432,7 +4259,7 @@
             },
             {
                 id: "tree",
-                name: "聖誕樹",
+                name: "聖誕樹", unit: "棵", pair: ["大", "小"], base: "聖誕樹",
                 svg: `<svg class="item-svg" viewBox="0 0 64 64" width="38" height="38">
                         <rect x="27" y="46" width="10" height="10" rx="2" fill="#8C5A32"/>
                         <polygon points="32,8 14,30 50,30" fill="#7FA89B" stroke="#4B7467" stroke-width="2.5" stroke-linejoin="round"/>
@@ -3445,7 +4272,7 @@
             },
             {
                 id: "bell",
-                name: "金色鈴鐺",
+                name: "金色鈴鐺", unit: "個", pair: ["金色", "銀色"], base: "鈴鐺",
                 svg: `<svg class="item-svg" viewBox="0 0 64 64" width="38" height="38">
                         <circle cx="32" cy="50" r="6" fill="#C97A6B"/>
                         <path d="M18 44 C18 24 22 14 32 14 C42 14 46 24 46 44 Z" fill="#E5B54F" stroke="#A67921" stroke-width="2.5"/>
@@ -3455,7 +4282,7 @@
             },
             {
                 id: "candy",
-                name: "拐杖糖",
+                name: "拐杖糖", unit: "根", pair: ["紅色", "綠色"], base: "拐杖糖",
                 svg: `<svg class="item-svg" viewBox="0 0 64 64" width="38" height="38">
                         <path d="M24 24 C24 12 42 12 42 24 V52" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round"/>
                         <path d="M24 24 C24 12 42 12 42 24 V52" fill="none" stroke="#C97A6B" stroke-width="10" stroke-linecap="round" stroke-dasharray="7 8"/>
@@ -3464,7 +4291,7 @@
             },
             {
                 id: "snowman",
-                name: "小雪人",
+                name: "小雪人", unit: "個", pair: ["大", "小"], base: "雪人",
                 svg: `<svg class="item-svg" viewBox="0 0 64 64" width="38" height="38">
                         <circle cx="32" cy="42" r="14" fill="#FFFFFF" stroke="#7FA89B" stroke-width="2.5"/>
                         <circle cx="32" cy="22" r="10" fill="#FFFFFF" stroke="#7FA89B" stroke-width="2.5"/>
@@ -3670,6 +4497,9 @@
             slashedSet: new Set(),
             zeroSlashed: false,
             boardsShown: false,
+            hintPic: false,
+            hintEq: false,
+            subKind: "take",
             isSlashingAnim: false,
 
             itemObj: CHRISTMAS_ITEMS[0],
@@ -3720,6 +4550,46 @@
                 const t = setTimeout(() => avatar.classList.remove("cheer"), 2800);
                 appState.timers.push(t);
             }
+        }
+
+        /* ==========================================================================
+           個人模式：評量規準與表現等級（精熟／基礎／待加強）
+           每題：一次答對且沒用提示＝2分；錯誤＋提示共 1～2 次＝1分；3 次以上＝0分
+           一輪 6 題共 12 分：10～12 精熟、6～9 基礎、0～5 待加強
+           ========================================================================== */
+        const PERF = { cur: { wrong: 0, hints: 0 }, log: [] };
+        const PERF_MAX = 12;
+
+        function perfQPoints(n) { return n === 0 ? 2 : (n <= 2 ? 1 : 0); }
+        function perfLevelOf(score) {
+            if (score >= 10) return { key: "master", icon: "🌟", name: "精熟" };
+            if (score >= 6) return { key: "basic", icon: "👍", name: "基礎" };
+            return { key: "grow", icon: "🌱", name: "待加強" };
+        }
+        function perfCountLevel(okCount) {
+            if (okCount >= 5) return { key: "master", name: "精熟" };
+            if (okCount >= 3) return { key: "basic", name: "基礎" };
+            return { key: "grow", name: "待加強" };
+        }
+        function perfDotsHTML(points) {
+            return points.map((pt, i) => `<span class="pd p${pt}" title="第${i + 1}題 ${pt} 分">${pt === 2 ? "★" : (pt === 1 ? "✓" : "•")}</span>`).join("");
+        }
+        function perfRubricHTML() {
+            const row = (cls, label, text) => `<div class="pr-row"><span class="pr-tag ${cls}">${renderZhuyin(label)}</span><span class="pr-text">${renderZhuyin(text)}</span></div>`;
+            return `<details class="perf-rubric"><summary>${renderZhuyin("評量規準")}</summary>
+                <div class="pr-group">
+                    <div class="pr-head">${renderZhuyin("每題得分")}</div>
+                    ${row("g2", "2分", "一次答對、沒用提示")}
+                    ${row("g1", "1分", "答錯或用提示 1～2 次")}
+                    ${row("g0", "0分", "答錯或用提示 3 次以上")}
+                </div>
+                <div class="pr-group">
+                    <div class="pr-head">${renderZhuyin("一輪 12 分的等級")}</div>
+                    ${row("master", "精熟", "10～12 分")}
+                    ${row("basic", "基礎", "6～9 分")}
+                    ${row("grow", "待加強", "0～5 分")}
+                </div>
+            </details>`;
         }
 
         function updateTrackProgress() {
@@ -3781,11 +4651,14 @@
             appState.operation = op;
             appState.stage = 1;
             appState.progress = 0;
+            PERF.log = [];
             appState.lastPairKey = "";
             appState.countedSet.clear();
             appState.slashedSet.clear();
             appState.isRevealed = false;
             appState.boardsShown = false;
+            appState.hintPic = false;
+            appState.hintEq = false;
             appState.peekHintOpen = false;
 
             document.getElementById("lobbyScreen").classList.add("hidden");
@@ -3798,7 +4671,7 @@
             document.getElementById("topHomeBtn").classList.remove("hidden");
 
             const opBadge = document.getElementById("practiceOpBadge");
-            opBadge.classList.remove("hidden", "add-badge", "sub-badge");
+            opBadge.classList.remove("hidden", "add-badge", "sub-badge", "star-badge");
             if (op === "add") {
                 opBadge.classList.add("add-badge");
                 document.getElementById("practiceOpIcon").textContent = "➕";
@@ -3832,6 +4705,8 @@
 
             appState.view = "lobby";
             document.getElementById("practiceScreen").classList.add("hidden");
+            document.getElementById("challengeScreen").classList.add("hidden");
+            document.getElementById("practiceOpBadge").classList.remove("star-badge");
             document.getElementById("topHomeBtn").classList.add("hidden");
             document.getElementById("practiceOpBadge").classList.add("hidden");
             document.getElementById("celebrationModal").classList.remove("show");
@@ -3844,10 +4719,15 @@
            6. 題目生成總控 (依加法 / 減法分別出題)
            ========================================================================== */
         function generateProblem() {
+            PERF.cur = { wrong: 0, hints: 0 };
+            appState.hintPic = false;
+            appState.hintEq = false;
             clearAllTimers();
             appState.countedSet.clear();
             appState.isRevealed = false;
             appState.boardsShown = false;
+            appState.hintPic = false;
+            appState.hintEq = false;
             appState.peekHintOpen = false;
 
             const prevId = appState.itemObj.id;
@@ -3930,6 +4810,10 @@
                 appState.total = total;
                 appState.sub = sub;
                 appState.rem = total - sub;
+                {
+                    const r = Math.random();
+                    appState.subKind = (sub > 0 && sub < total) ? (r < 0.5 ? "take" : (r < 0.8 ? "compare" : "need")) : "take";
+                }
             }
         }
 
@@ -3938,13 +4822,57 @@
            ========================================================================== */
         // 加法「數物品」關卡：生活化題目樣板（左：先有的，右：後來又多的）
         const ADD_STORY_TEMPLATES = [
-            { l: "你有", r: "又送你", q: (a, b, n) => `你有 ${a} 個${n}，老公公又送你 ${b} 個，一共有幾個？` },
-            { l: "媽媽給", r: "爸爸給", q: (a, b, n) => `媽媽給你 ${a} 個${n}，爸爸再給你 ${b} 個，一共有幾個？` },
-            { l: "你有", r: "朋友送", q: (a, b, n) => `你有 ${a} 個${n}，朋友又送你 ${b} 個，現在有幾個？` },
-            { l: "桌上有", r: "又拿來", q: (a, b, n) => `桌上有 ${a} 個${n}，老師又拿來 ${b} 個，現在有幾個？` },
-            { l: "先收到", r: "又收到", q: (a, b, n) => `你先收到 ${a} 個${n}，後來又收到 ${b} 個，一共有幾個？` },
-            { l: "樹下有", r: "又放了", q: (a, b, n) => `樹下有 ${a} 個${n}，老公公又放了 ${b} 個，現在有幾個？` }
+            { kind: "add", l: "你有", r: "又送你", q: (a, b, n, u) => `你有 ${a} ${u}${n}，老公公又送你 ${b} ${u}，一共有幾${u}？` },
+            { kind: "add", l: "媽媽給", r: "爸爸給", q: (a, b, n, u) => `媽媽給你 ${a} ${u}${n}，爸爸再給你 ${b} ${u}，一共有幾${u}？` },
+            { kind: "add", l: "你有", r: "朋友送", q: (a, b, n, u) => `你有 ${a} ${u}${n}，朋友又送你 ${b} ${u}，現在有幾${u}？` },
+            { kind: "add", l: "桌上有", r: "又拿來", q: (a, b, n, u) => `桌上有 ${a} ${u}${n}，老師又拿來 ${b} ${u}，現在有幾${u}？` },
+            { kind: "add", l: "先收到", r: "又收到", q: (a, b, n, u) => `你先收到 ${a} ${u}${n}，後來又收到 ${b} ${u}，一共有幾${u}？` },
+            { kind: "add", l: "攤位上有", r: "又進貨", q: (a, b, n, u) => `耶誕市集的攤位上有 ${a} ${u}${n}，老闆又進貨 ${b} ${u}，現在有幾${u}？` },
+            // 併加型：兩種不同的東西合起來（例如紅襪和綠襪）
+            { kind: "combine", l: (o) => o.pair[0] + o.base, r: (o) => o.pair[1] + o.base,
+              q: (a, b, n, u, o) => `${o.pair[0]}${o.base}有 ${a} ${u}，${o.pair[1]}${o.base}有 ${b} ${u}，合起來有幾${u}？` },
+            { kind: "combine", l: (o) => o.pair[0] + o.base, r: (o) => o.pair[1] + o.base,
+              q: (a, b, n, u, o) => `桌上有${o.pair[0]}${o.base} ${a} ${u}，還有${o.pair[1]}${o.base} ${b} ${u}，一共有幾${u}？` }
         ];
+
+        function tplLabel(x) {
+            return typeof x === "function" ? x(appState.itemObj) : x;
+        }
+
+        function itemPairNames() {
+            const o = appState.itemObj || {};
+            return o.pair ? [o.pair[0] + o.base, o.pair[1] + o.base] : ["", ""];
+        }
+
+        // 減法題型：take 拿走型、compare 比較型（多幾個）、need 比較型（還要再準備幾個）
+        function subStoryText() {
+            const u = itemUnit(), n = appState.itemObj.name, [A, B] = itemPairNames();
+            if (appState.subKind === "compare") return `${A}有 ${appState.total} ${u}，${B}有 ${appState.sub} ${u}，${A}比${B}多幾${u}？`;
+            if (appState.subKind === "need") return `要準備 ${appState.total} ${u}${n}，已經準備好 ${appState.sub} ${u}，還要再準備幾${u}？`;
+            return `原本有 ${appState.total} ${u}${n}，拿走 ${appState.sub} ${u}，還剩下幾${u}？`;
+        }
+        function subTipText() {
+            const wb = appState.isWhiteboardMode;
+            if (appState.subKind === "compare") return wb ? "✏️ 小白板任務：按下「－」，劃掉一樣多的，寫出多幾個！" : "👆 先按「－」劃掉一樣多的，再選出多幾個！";
+            if (appState.subKind === "need") return wb ? "✏️ 小白板任務：按下「－」，劃掉已經有的，寫出還要幾個！" : "👆 先按「－」劃掉已經有的，再選出還要幾個！";
+            return wb ? "✏️ 小白板任務：按下「－」看斜線扣除，寫出剩下幾個！" : "👆 先按「－」劃掉拿走的禮物，再選出剩下幾個！";
+        }
+        function subLabelSet() {
+            const u = itemUnit(), [A, B] = itemPairNames(), k = appState.subKind || "take";
+            if (k === "compare") return { known: `${A}有`, unknown: `${A}有幾${u}？`, press: "按「－」，一個一個連線", slash: `${A}有`, done: `數數看，多了幾${u}？` };
+            if (k === "need") return { known: "要準備", unknown: `要準備幾${u}？`, press: "按「－」，劃掉準備好的", slash: "要準備", done: `數數看，還要再準備幾${u}？` };
+            return { known: "原本一共有", unknown: `原本有幾${u}？`, press: "按「－」開始劃斜線", slash: "全部", done: `數數看還剩下幾${u}？` };
+        }
+        function subRevealText() {
+            const u = itemUnit(), [A, B] = itemPairNames(), t = appState.total, sb = appState.sub, r = appState.rem;
+            if (appState.subKind === "compare") return `太棒了！${t} 減 ${sb} 等於 ${r}！${A}比${B}多 ${r} ${u}！`;
+            if (appState.subKind === "need") return `太棒了！${t} 減 ${sb} 等於 ${r}！還要再準備 ${r} ${u}！`;
+            return `太棒了！${t} 減 ${sb} 等於 ${r}！還剩下 ${r} ${u}！`;
+        }
+
+        function itemUnit() {
+            return (appState.itemObj && appState.itemObj.unit) || "個";
+        }
 
         function getAddStoryTpl() {
             return ADD_STORY_TEMPLATES[(appState.addTplIdx || 0) % ADD_STORY_TEMPLATES.length];
@@ -3952,7 +4880,8 @@
 
         // 第一關：式子裡的數字先藏起來，孩子要讀題、數物品之後，數字才會出現
         function stage1Open() {
-            return appState.stage !== 1 || appState.isRevealed || appState.boardsShown;
+            if (appState.stage > 2) return true;
+            return appState.isRevealed || appState.boardsShown || appState.hintEq;
         }
         function addSideKnown(side) {
             if (stage1Open()) return true;
@@ -3971,7 +4900,7 @@
             return (stage1Open() || appState.slashedSet.size > 0 || subSlashDone()) ? appState.sub : "？";
         }
         function refreshSubStage1Cards() {
-            if (appState.stage !== 1 || appState.operation !== "sub") return;
+            if (appState.stage > 2 || appState.operation !== "sub") return;
             const card = document.querySelector(".minuend-card");
             if (card) {
                 const known = subTotalKnown();
@@ -3983,7 +4912,8 @@
             if (ml) ml.textContent = `－ ${subNumText()}`;
         }
         function refreshStage1Numbers() {
-            if (appState.stage !== 1) return;
+            if (appState.stage > 2) return;
+            applyHintGate();
             if (appState.operation === "add") {
                 ["left", "right"].forEach(side => {
                     const known = addSideKnown(side);
@@ -4004,11 +4934,11 @@
 
         function buildAddAlignedWorkbenchHTML(isCircleMode = false) {
             const leftBadgeText = isCircleMode
-                ? `${renderZhuyin("左邊畫")} ${appState.a} ${renderZhuyin("個")} ⭕`
-                : `${renderZhuyin(appState.stage === 1 ? getAddStoryTpl().l : "左邊有")} <span class="bnum" data-side="left">${addSideKnown("left") ? appState.a : "？"}</span> ${renderZhuyin("個")}`;
+                ? `${renderZhuyin("左邊畫")} <span class="bnum" data-side="left">${addSideKnown("left") ? appState.a : "？"}</span> ${renderZhuyin("個")} ⭕`
+                : `${renderZhuyin(appState.stage === 1 ? tplLabel(getAddStoryTpl().l) : "左邊有")} <span class="bnum" data-side="left">${addSideKnown("left") ? appState.a : "？"}</span> ${renderZhuyin(itemUnit())}`;
             const rightBadgeText = isCircleMode
-                ? `${renderZhuyin("右邊畫")} ${appState.b} ${renderZhuyin("個")} ⭕`
-                : `${renderZhuyin(appState.stage === 1 ? getAddStoryTpl().r : "右邊有")} <span class="bnum" data-side="right">${addSideKnown("right") ? appState.b : "？"}</span> ${renderZhuyin("個")}`;
+                ? `${renderZhuyin("右邊畫")} <span class="bnum" data-side="right">${addSideKnown("right") ? appState.b : "？"}</span> ${renderZhuyin("個")} ⭕`
+                : `${renderZhuyin(appState.stage === 1 ? tplLabel(getAddStoryTpl().r) : "右邊有")} <span class="bnum" data-side="right">${addSideKnown("right") ? appState.b : "？"}</span> ${renderZhuyin(itemUnit())}`;
 
             return `
                 <div class="aligned-workbench">
@@ -4091,7 +5021,7 @@
             if (count === 0) {
                 const note = document.createElement("div");
                 note.className = "zero-empty-note";
-                note.innerHTML = renderZhuyin("沒有，0 個");
+                note.innerHTML = renderZhuyin("沒有，0 " + itemUnit());
                 grid.appendChild(note);
             }
 
@@ -4147,7 +5077,7 @@
             refreshStage1Numbers();
 
             if (orderNum === appState.sum) {
-                setSantaMessage(`數完囉！左邊 ${appState.a} 個和右邊 ${appState.b} 個，合起來一共 ${appState.sum} 個！`, true);
+                setSantaMessage(`數完囉！左邊 ${appState.a} ${itemUnit()}和右邊 ${appState.b} ${itemUnit()}，合起來一共 ${appState.sum} ${itemUnit()}！`, true);
             }
         }
 
@@ -4198,17 +5128,18 @@
 
         function buildSubTotalGridCardHTML() {
             const slashedCount = appState.slashedSet.size;
+            const SL = subLabelSet();
             const statusText = (slashedCount === 0 && !subSlashDone())
                 ? (subTotalKnown()
-                    ? `${renderZhuyin("原本一共有")} ${appState.total} ${renderZhuyin("個")}`
-                    : `${renderZhuyin("原本有幾個？")}`)
-                : `${renderZhuyin("全部")} ${appState.total} ${renderZhuyin("個，已劃掉")} ${slashedCount} ${renderZhuyin("個")}`;
+                    ? `${renderZhuyin(SL.known)} ${appState.total} ${renderZhuyin(itemUnit())}`
+                    : `${renderZhuyin(SL.unknown)}`)
+                : `${renderZhuyin(SL.slash)} ${appState.total} ${renderZhuyin(itemUnit() + (appState.subKind === "compare" ? "，已連線" : "，已劃掉"))} ${slashedCount} ${renderZhuyin(itemUnit())}`;
 
             const rightHintText = (slashedCount === 0 && !subSlashDone())
-                ? `${renderZhuyin("請按下方「－」開始劃斜線")}`
+                ? `${renderZhuyin(SL.press)}`
                 : (subSlashDone()
-                    ? `${renderZhuyin("數數看還剩下幾個？")}`
-                    : `${renderZhuyin("還要再劃掉")} ${appState.sub - slashedCount} ${renderZhuyin("個")}`);
+                    ? `${renderZhuyin(SL.done)}`
+                    : `${renderZhuyin(appState.subKind === "compare" ? "還要再連線" : "還要再劃掉")} ${appState.sub - slashedCount} ${renderZhuyin(itemUnit())}`);
 
             return `
                 <div class="total-stage-card">
@@ -4246,7 +5177,7 @@
                 if (!isCircleMode) {
                     inner.innerHTML = appState.itemObj.svg;
                 } else {
-                    inner.innerHTML = `<div class="symbol-circle">${i + 1}</div>`;
+                    inner.innerHTML = `<div class="symbol-circle"></div>`;
                 }
                 cell.appendChild(inner);
 
@@ -4255,7 +5186,33 @@
                 }
 
                 cell.addEventListener("click", () => handleSubUnitCellClick(i));
+                if (appState.subKind === "compare") { cell.style.gridColumn = String(i + 2); cell.style.gridRow = "1"; }
                 grid.appendChild(cell);
+            }
+
+            // 比較型：下方再排一列「另一邊」的數量，靠左對齊並一對一拉線
+            grid.classList.remove("cmp-grid");
+            if (appState.subKind === "compare" && appState.sub > 0) {
+                const [nameA, nameB] = itemPairNames();
+                grid.classList.add("cmp-grid");
+                grid.style.setProperty("--n", appState.total);
+                const labelA = document.createElement("div");
+                labelA.className = "cmp-label"; labelA.style.gridColumn = "1"; labelA.style.gridRow = "1";
+                labelA.innerHTML = renderZhuyin(nameA);
+                grid.appendChild(labelA);
+                const labelB = document.createElement("div");
+                labelB.className = "cmp-label"; labelB.style.gridColumn = "1"; labelB.style.gridRow = "3";
+                labelB.innerHTML = renderZhuyin(nameB);
+                grid.appendChild(labelB);
+                for (let i = 0; i < appState.sub; i++) {
+                    const line = document.createElement("div");
+                    line.className = "cmp-line" + (appState.slashedSet.has(i) ? " on" : ""); line.dataset.i = i; line.style.gridColumn = String(i + 2); line.style.gridRow = "2";
+                    grid.appendChild(line);
+                    const ref = document.createElement("div");
+                    ref.className = "sub-unit-cell cmp-ref" + (appState.slashedSet.has(i) ? " matched" : ""); ref.dataset.i = i; ref.style.gridColumn = String(i + 2); ref.style.gridRow = "3";
+                    ref.innerHTML = `<div class="unit-inner">${isCircleMode ? `<div class="symbol-circle"></div>` : appState.itemObj.svg}</div>`;
+                    grid.appendChild(ref);
+                }
             }
         }
 
@@ -4280,7 +5237,7 @@
                     audio.playCountPop(remOrder);
 
                     if (remOrder === appState.rem) {
-                        setSantaMessage(`數完囉！劃掉 ${appState.sub} 個以後，還剩下 ${appState.rem} 個！`, true);
+                        setSantaMessage(`數完囉！劃掉 ${appState.sub} ${itemUnit()}以後，還剩下 ${appState.rem} ${itemUnit()}！`, true);
                     }
                 } else {
                     audio.playClick();
@@ -4302,7 +5259,7 @@
                 refreshStage1Numbers();
 
                 if (orderNum === appState.total) {
-                    setSantaMessage(`原本一共有 ${appState.total} 個！現在按下下面的「－ ${appState.sub}」開始畫斜線扣除吧！`, false);
+                    setSantaMessage(`原本一共有 ${appState.total} ${itemUnit()}！現在按下下面的「－ ${appState.sub}」開始畫斜線扣除吧！`, false);
                 }
             } else {
                 audio.playClick();
@@ -4326,7 +5283,7 @@
                 minusBtn.classList.add("slashed-done");
                 minusBtn.innerHTML = `<div class="minus-math-line">－ 0</div>`;
             }
-            setSantaMessage(`「－ 0」表示一個都不拿走，所有的${appState.itemObj.name}都還在！數數看還剩下幾個？`, false);
+            setSantaMessage(`「－ 0」表示一個都不拿走，所有的${appState.itemObj.name}都還在！數數看還剩下幾${itemUnit()}？`, false);
             if (typeof onCompleteCallback === "function") onCompleteCallback();
         }
 
@@ -4358,7 +5315,8 @@
             function slashNext() {
                 if (step >= appState.sub) {
                     appState.isSlashingAnim = false;
-                    for (let k = 0; k < appState.total - appState.sub; k++) {
+                    for (let k0 = 0; k0 < appState.total - appState.sub; k0++) {
+                        const k = appState.subKind === "compare" ? appState.sub + k0 : k0;
                         const remCell = document.querySelector(`.sub-unit-cell[data-idx="${k}"]`);
                         if (remCell) remCell.classList.add("remaining-highlight");
                     }
@@ -4369,8 +5327,8 @@
                     }
                     document.getElementById("btnReplaySlash").classList.remove("hidden");
                     setSantaMessage(appState.rem === 0
-                        ? `從後面劃掉 ${appState.sub} 個囉！全部都劃掉了，數數看還剩下幾個？`
-                        : `從後面劃掉 ${appState.sub} 個囉！數數看綠色的還剩下幾個？`, false);
+                        ? `${appState.subKind === "compare" ? "和下面一個對一個連線" : "從後面劃掉"} ${appState.sub} ${itemUnit()}囉！${appState.subKind === "compare" ? "全部都連好了，數數看多出來幾" + itemUnit() + "？" : "全部都劃掉了，數數看還剩下幾" + itemUnit() + "？"}`
+                        : `${appState.subKind === "compare" ? "和下面一個對一個連線" : "從後面劃掉"} ${appState.sub} ${itemUnit()}囉！${appState.subKind === "compare" ? "數數看後面黃色的多出來幾" + itemUnit() + "？" : "數數看綠色的還剩下幾" + itemUnit() + "？"}`, false);
 
                     if (typeof onCompleteCallback === "function") {
                         onCompleteCallback();
@@ -4378,7 +5336,7 @@
                     return;
                 }
 
-                const targetIdx = appState.total - 1 - step;
+                const targetIdx = appState.subKind === "compare" ? step : appState.total - 1 - step;
                 appState.slashedSet.add(targetIdx);
 
                 const targetCell = document.querySelector(`.sub-unit-cell[data-idx="${targetIdx}"]`);
@@ -4386,6 +5344,8 @@
                     targetCell.classList.add("crossed-out");
                     targetCell.insertAdjacentHTML("beforeend", createSlashOverlaySVG());
                 }
+                document.querySelectorAll(`.cmp-line[data-i="${targetIdx}"]`).forEach(l => l.classList.add("on"));
+                document.querySelectorAll(`.cmp-ref[data-i="${targetIdx}"]`).forEach(l => l.classList.add("matched"));
 
                 audio.playSlashSound(step + 1);
                 updateSubTopStatusLabels();
@@ -4409,8 +5369,9 @@
                 renderPracticeStage();
             }
 
+            document.querySelectorAll(".cmp-line.on").forEach(l => l.classList.remove("on"));
             document.querySelectorAll(".sub-unit-cell").forEach(el => {
-                el.classList.remove("crossed-out", "remaining-highlight", "counted");
+                el.classList.remove("crossed-out", "remaining-highlight", "counted", "matched");
                 const slash = el.querySelector(".slash-overlay-svg");
                 if (slash) slash.remove();
                 const badge = el.querySelector(".sub-count-badge");
@@ -4435,15 +5396,16 @@
             if (!topTotal || !topSub) return;
 
             const slashedCount = appState.slashedSet.size;
+            const SL = subLabelSet();
             if (slashedCount === 0 && !subSlashDone()) {
                 topTotal.innerHTML = subTotalKnown()
-                    ? `${renderZhuyin("原本一共有")} ${appState.total} ${renderZhuyin("個")}`
-                    : `${renderZhuyin("原本有幾個？")}`;
-                topSub.innerHTML = `${renderZhuyin("請按下方「－」開始劃斜線")}`;
+                    ? `${renderZhuyin(SL.known)} ${appState.total} ${renderZhuyin(itemUnit())}`
+                    : `${renderZhuyin(SL.unknown)}`;
+                topSub.innerHTML = `${renderZhuyin(SL.press)}`;
             } else {
-                topTotal.innerHTML = `${renderZhuyin("全部")} ${appState.total} ${renderZhuyin("個，已劃掉")} ${slashedCount} ${renderZhuyin("個")}`;
+                topTotal.innerHTML = `${renderZhuyin(SL.slash)} ${appState.total} ${renderZhuyin(itemUnit() + (appState.subKind === "compare" ? "，已連線" : "，已劃掉"))} ${slashedCount} ${renderZhuyin(itemUnit())}`;
                 topSub.innerHTML = subSlashDone()
-                    ? `${renderZhuyin("數數看還剩下幾個？")}`
+                    ? `${renderZhuyin(SL.done)}`
                     : `${renderZhuyin("正在劃斜線扣除...")}`;
             }
             refreshSubStage1Cards();
@@ -4456,8 +5418,9 @@
             if (appState.slashedSet.size > 0 || appState.zeroSlashed) {
                 appState.slashedSet.clear();
                 appState.zeroSlashed = false;
+                document.querySelectorAll(".cmp-line.on").forEach(l => l.classList.remove("on"));
                 document.querySelectorAll(".sub-unit-cell").forEach(el => {
-                    el.classList.remove("crossed-out", "remaining-highlight");
+                    el.classList.remove("crossed-out", "remaining-highlight", "matched");
                     const s = el.querySelector(".slash-overlay-svg");
                     if (s) s.remove();
                 });
@@ -4510,7 +5473,90 @@
         /* ==========================================================================
            9. 練習舞台渲染總控 (依加法 / 減法 & 三階段關卡切換)
            ========================================================================== */
+        /* 自動適應：題目太長或螢幕太矮時，先把第一關的題目字縮小；還是放不下才讓下方區域可捲動，絕不裁掉按鈕或算式 */
+        function fitPracticeArena() {
+            const a = document.getElementById("visualArena");
+            const t = document.getElementById("taskInstructionZhuyin");
+            if (!a || !t || a.offsetParent === null) return;
+            a.style.overflowY = "";
+            t.style.removeProperty("--tz");
+            if (window.matchMedia("(max-width: 860px)").matches) return;
+            const extent = () => {
+                let top = Infinity, bottom = -Infinity;
+                for (const c of a.children) {
+                    if (c.classList.contains("hidden")) continue;
+                    const r = c.getBoundingClientRect();
+                    if (r.height < 1) continue;
+                    top = Math.min(top, r.top); bottom = Math.max(bottom, r.bottom);
+                }
+                return bottom - top;
+            };
+            let z = 1;
+            const over = () => extent() > a.clientHeight + 1 || a.scrollHeight > a.clientHeight + 1;
+            while (over() && z > 0.6) {
+                z -= 0.06;
+                t.style.setProperty("--tz", z.toFixed(2));
+            }
+            if (over()) a.style.overflowY = "auto";
+        }
+        (function initPracticeFit() {
+            let raf = 0;
+            const queue = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(fitPracticeArena); };
+            const a = document.getElementById("visualArena");
+            if (a) {
+                new MutationObserver(queue).observe(a, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "style"] });
+                if (window.ResizeObserver) new ResizeObserver(queue).observe(a);
+            }
+            window.addEventListener("resize", queue);
+        })();
+
         function renderPracticeStage() {
+            renderPracticeStageCore();
+            applyHintGate();
+        }
+
+        /* 第一、二關：先讀題，下方先不出現東西；按「看圖示」「看算式」才一步步出現 */
+        function hintGateOn() {
+            return (appState.stage === 1 || appState.stage === 2) && !appState.isRevealed && !appState.boardsShown;
+        }
+        function applyHintGate() {
+            const arena = document.getElementById("visualArena");
+            if (!arena) return;
+            arena.querySelectorAll(".hint-overlay").forEach(e => e.remove());
+            const on = hintGateOn();
+            const picOpen = !on || appState.stage === 2 || appState.hintPic;
+            const eqOpen = !on || appState.hintEq;
+            arena.dataset.pic = picOpen ? "1" : "0";
+            arena.dataset.eq = eqOpen ? "1" : "0";
+            const helper = document.getElementById("btnHelperAction");
+            if (helper) helper.classList.toggle("gate-hide", on && appState.stage === 1 && !appState.hintPic);
+            if (picOpen && eqOpen) return;
+            const ov = document.createElement("div");
+            ov.className = "hint-overlay";
+            ov.innerHTML = !picOpen
+                ? `<button type="button" class="hint-btn pic" id="btnHintPic">🖼️ ${renderZhuyin("看圖示")}</button>`
+                : `<button type="button" class="hint-btn eq ${appState.operation === "sub" ? "sub" : ""}" id="btnHintEq">✏️ ${renderZhuyin("看算式")}</button>`;
+            arena.appendChild(ov);
+            // 減法的「看算式」：放在「－ ？」同一排、垂直置中，接在後面（算式會出現的位置）
+            const eqBtn = ov.querySelector(".hint-btn.eq.sub");
+            const placeEq = () => {
+                const mb = document.getElementById("minusTriggerBtn");
+                if (!eqBtn || !mb) return;
+                const ar = arena.getBoundingClientRect(), mr = mb.getBoundingClientRect();
+                eqBtn.classList.add("inline-eq");
+                eqBtn.style.top = (mr.top + mr.height / 2 - ar.top) + "px";
+                eqBtn.style.left = (mr.right - ar.left + 28) + "px";
+            };
+            if (eqBtn) { placeEq(); requestAnimationFrame(placeEq); setTimeout(placeEq, 350); }
+            ov.querySelector("button").addEventListener("click", () => {
+                audio.playClick();
+                if (!appState.isWhiteboardMode) PERF.cur.hints++;
+                if (!picOpen) appState.hintPic = true; else appState.hintEq = true;
+                refreshStage1Numbers();
+            });
+        }
+
+        function renderPracticeStageCore() {
             const arena = document.getElementById("visualArena");
             const helperIcon = document.getElementById("helperActionIcon");
             const helperZhuyin = document.getElementById("helperActionZhuyin");
@@ -4553,10 +5599,10 @@
                 if (appState.stage === 1) {
                     helperIcon.textContent = "✨";
                     helperZhuyin.innerHTML = renderZhuyin("幫我數一數");
-                    instructionEl.innerHTML = renderZhuyin(getAddStoryTpl().q(appState.a, appState.b, appState.itemObj.name));
+                    instructionEl.innerHTML = renderZhuyin(getAddStoryTpl().q(appState.a, appState.b, appState.itemObj.name, itemUnit(), appState.itemObj));
                     wbTip.innerHTML = renderZhuyin(appState.isWhiteboardMode
-                        ? "✏️ 小白板任務：先讀題、數一數，再寫出答案！"
-                        : "👆 先讀題，點一點禮物數一數，數字就會出現囉！");
+                        ? "✏️ 小白板任務：先讀題、想一想，再寫出答案！"
+                        : "👆 先讀題，需要幫忙再按「看圖示」「看算式」！");
 
                     arena.innerHTML = `
                         ${buildAddAlignedWorkbenchHTML(false)}
@@ -4615,10 +5661,8 @@
                 if (appState.stage === 1) {
                     helperIcon.textContent = "✨";
                     helperZhuyin.innerHTML = renderZhuyin("自動唱數示範");
-                    instructionEl.innerHTML = renderZhuyin(`原本有 ${appState.total} 個${appState.itemObj.name}，拿走 ${appState.sub} 個，還剩下幾個？`);
-                    wbTip.innerHTML = renderZhuyin(appState.isWhiteboardMode
-                        ? "✏️ 小白板任務：按下「－」看斜線扣除，寫出剩下幾個！"
-                        : "👆 先按「－」劃掉拿走的禮物，再選出剩下幾個！");
+                    instructionEl.innerHTML = renderZhuyin(subStoryText());
+                    wbTip.innerHTML = renderZhuyin(subTipText());
 
                     arena.innerHTML = `
                         ${buildSubTotalGridCardHTML()}
@@ -4711,6 +5755,7 @@
                     } else {
                         btn.classList.add("wrong");
                         btn.disabled = true;
+                        PERF.cur.wrong++;
                         audio.playGentleBounce();
                         if (appState.operation === "add") {
                             setSantaMessage("再試試看喔！看看左邊幾個、右邊幾個，慢慢數一數！", false, "ribbon");
@@ -4787,8 +5832,8 @@
                     finishCelebrationStep(appState.rem === 0
                         ? `太棒了！${appState.total} 減 ${appState.sub} 等於 0！全部都拿走了，一個也不剩，答案是 0！`
                         : (appState.sub === 0
-                            ? `太棒了！${appState.total} 減 0 等於 ${appState.rem}！什麼都沒拿走，還是 ${appState.rem} 個！`
-                            : `太棒了！${appState.total} 減 ${appState.sub} 等於 ${appState.rem}！還剩下 ${appState.rem} 個！`));
+                            ? `太棒了！${appState.total} 減 0 等於 ${appState.rem}！什麼都沒拿走，還是 ${appState.rem} ${itemUnit()}！`
+                            : subRevealText()));
                 };
 
                 if (appState.slashedSet.size < appState.sub) {
@@ -4810,6 +5855,9 @@
             audio.playSleighChime();
             launchSnowConfetti(48);
 
+            if (!appState.isWhiteboardMode) {
+                PERF.log.push({ wrong: PERF.cur.wrong, hints: PERF.cur.hints, pts: perfQPoints(PERF.cur.wrong + PERF.cur.hints) });
+            }
             appState.progress = Math.min(6, appState.progress + 1);
             updateTrackProgress();
 
@@ -4845,6 +5893,30 @@
             const others = [1, 2, 3].filter(n => n !== appState.stage).map(n => `第${STAGE_CN[n]}關`).join("、");
             document.getElementById("modalStageHintZhuyin").innerHTML =
                 renderZhuyin(`你剛完成第${STAGE_CN[appState.stage]}關！還有${others}等你來挑戰喔！`);
+
+            const perfBox = document.getElementById("modalPerf");
+            if (!appState.isWhiteboardMode && PERF.log.length > 0) {
+                const pts = PERF.log.map(r => r.pts);
+                const score = pts.reduce((a, b) => a + b, 0);
+                const wrongTotal = PERF.log.reduce((a, r) => a + r.wrong, 0);
+                const hintTotal = PERF.log.reduce((a, r) => a + r.hints, 0);
+                const firstTry = PERF.log.filter(r => r.wrong + r.hints === 0).length;
+                const lv = perfLevelOf(score);
+                let sug;
+                if (lv.key === "master") sug = appState.stage < 3 ? "你很熟練了！可以挑戰下一關，也可以回主畫面試試綜合考驗。" : "你很熟練了！可以回主畫面挑戰綜合考驗。";
+                else if (lv.key === "basic") sug = "做得不錯！再玩一次，目標是一次就答對。";
+                else sug = hintTotal >= wrongTotal ? "多用「幫我數一數」，慢慢數物品，再選答案喔！" : "先讀題、數一數，再選答案。也可以回到前一關再練習！";
+                perfBox.innerHTML = `
+                    <div class="perf-level ${lv.key}">${lv.icon} ${renderZhuyin(lv.name)}　${score} / ${PERF_MAX}</div>
+                    <div class="perf-dots">${perfDotsHTML(pts)}</div>
+                    <div class="perf-stats">${renderZhuyin(`一次答對 ${firstTry} 題，答錯 ${wrongTotal} 次，用提示 ${hintTotal} 次`)}</div>
+                    <div class="perf-sug">${renderZhuyin(sug)}</div>
+                    ${perfRubricHTML()}`;
+                perfBox.classList.remove("hidden");
+            } else {
+                perfBox.classList.add("hidden");
+                perfBox.innerHTML = "";
+            }
 
             modal.classList.add("show");
             launchSnowConfetti(105);
@@ -4978,11 +6050,11 @@
 
             document.getElementById("lobbyHeadingZhuyin").innerHTML = renderZhuyin("歡迎來到聖誕老公公的數學大廳！");
             document.getElementById("lobbySubZhuyin").innerHTML = renderZhuyin("今天想挑戰哪一種任務呢？準備好你的小白板，跟著聖誕老公公一起出發吧！");
-            document.getElementById("portalAddTitleZhuyin").innerHTML = renderZhuyin("聖誕禮物加法練習");
-            document.getElementById("portalAddDescZhuyin").innerHTML = renderZhuyin("把禮物合起來，數一數總共有幾個！包含數物品、畫圈圈、算橫式三關。");
+            document.getElementById("portalAddTitleZhuyin").innerHTML = portalTitleHTML("聖誕禮物", "加法練習");
+            document.getElementById("portalAddDescZhuyin").innerHTML = portalDescHTML("把禮物合起來，數一數一共有幾個！", ["數物品", "畫圈圈", "算橫式"]);
             document.getElementById("portalAddCtaZhuyin").innerHTML = renderZhuyin("進入加法練習 ➔");
-            document.getElementById("portalSubTitleZhuyin").innerHTML = renderZhuyin("聖誕禮物減法練習");
-            document.getElementById("portalSubDescZhuyin").innerHTML = renderZhuyin("按減號劃斜線扣掉，數一數還剩下幾個！包含數物品、畫圈圈、算橫式三關。");
+            document.getElementById("portalSubTitleZhuyin").innerHTML = portalTitleHTML("聖誕禮物", "減法練習");
+            document.getElementById("portalSubDescZhuyin").innerHTML = portalDescHTML("劃掉禮物，數一數還剩幾個！", ["數物品", "畫圈圈", "算橫式"]);
             document.getElementById("portalSubCtaZhuyin").innerHTML = renderZhuyin("進入減法練習 ➔");
             document.getElementById("lobbyModeLabelZhuyin").innerHTML = renderZhuyin("教學模式設定：");
             document.getElementById("lobbyModeWBZhuyin").innerHTML = renderZhuyin("全班小白板模式");
@@ -5085,6 +6157,7 @@
             });
 
             document.getElementById("btnHelperAction").addEventListener("click", () => {
+                if (!appState.isWhiteboardMode && (appState.stage !== 3 || !appState.peekHintOpen)) PERF.cur.hints++;
                 if (appState.stage === 1 || appState.stage === 2) {
                     if (appState.operation === "add") {
                         runAddAutoCountDemo();
@@ -5116,6 +6189,7 @@
                 audio.playClick();
                 document.getElementById("celebrationModal").classList.remove("show");
                 appState.progress = 0;
+                PERF.log = [];
                 updateTrackProgress();
                 goNextQuestion();
                 setSantaMessage("選一個別的關卡，繼續挑戰吧！", true);
@@ -5127,8 +6201,586 @@
                 audio.playClick();
                 document.getElementById("celebrationModal").classList.remove("show");
                 appState.progress = 0;
+                PERF.log = [];
                 updateTrackProgress();
                 goNextQuestion();
+            });
+        });
+
+        /* ==========================================================================
+           綜合考驗：加減綜合故事題（判斷加或減 → 解題）＋ 故事延伸創作（結合國語「聽懂故事訊息」）
+           ========================================================================== */
+        const CH_ITEMS = [
+            { name: "拐杖糖", give: true, lose: true, unit: "根", emoji: "🍭", food: true, stall: "糖果攤", pair: ["紅色", "綠色"], v: "準備" },
+            { name: "聖誕糖果", give: true, lose: true, unit: "顆", emoji: "🍬", food: true, stall: "糖果攤", pair: ["紅色", "綠色"], v: "準備" },
+            { name: "薑餅人", give: true, lose: true, unit: "個", emoji: "🍪", food: true, stall: "點心攤", pair: ["大", "小"], v: "準備" },
+            { name: "聖誕蛋糕", give: true, unit: "塊", emoji: "🍰", food: true, stall: "點心攤", pair: ["大", "小"], v: "準備" },
+            { name: "聖誕襪", give: true, lose: true, unit: "雙", emoji: "🧦", stall: "襪子攤", pair: ["紅色", "綠色"], v: "準備" },
+            { name: "鈴鐺", give: true, lose: true, unit: "個", emoji: "🔔", stall: "裝飾攤", pair: ["金色", "銀色"], v: "準備" },
+            { name: "星星掛飾", give: true, lose: true, unit: "個", emoji: "⭐", stall: "裝飾攤", pair: ["大", "小"], v: "準備" },
+            { name: "聖誕樹", unit: "棵", emoji: "🎄", stall: "裝飾攤", pair: ["大", "小"], v: "準備" },
+            { name: "禮物", give: true, lose: true, unit: "份", emoji: "🎁", stall: "禮物攤", pair: ["大", "小"], v: "包" }
+        ];
+        // 耶誕市集的人物、時間、地點（誰／什麼時候／什麼地方）
+        const CH_WHO = ["小熊老闆", "小兔店員", "小松鼠老闆", "小企鵝店員", "小狐狸老闆"];
+        const CH_WHEN = ["星期六早上", "星期六下午", "星期天下午", "平安夜晚上", "聖誕節那天"];
+        // 四種題型：添加型、併加型（加法）、拿走型、比較型（減法）
+        const CH_KIND_NAME = { add: "添加型", combine: "併加型", take: "拿走型", compare: "比較型" };
+        const CH_TPL = {
+            add: [
+                (a, b, n, u) => ({ base: `擺了 ${a} ${u}${n}`, change: `，又擺上 ${b} ${u}`, q: `一共有幾${u}？` }),
+                (a, b, n, u) => ({ base: `有 ${a} ${u}${n}`, change: `，又進貨 ${b} ${u}`, q: `現在有幾${u}？` }),
+                (a, b, n, u) => ({ base: `先進貨 ${a} ${u}${n}`, change: `，後來又進貨 ${b} ${u}`, q: `一共進貨幾${u}？` })
+            ],
+            combine: [
+                (a, b, n, u, it) => ({ base: `擺了${it.pair[0]}${n} ${a} ${u}`, change: `，${it.pair[1]}${n} ${b} ${u}`, q: `合起來有幾${u}？` }),
+                (a, b, n, u, it) => ({ base: `擺出${it.pair[0]}${n} ${a} ${u}`, change: `，${it.pair[1]}${n} ${b} ${u}`, q: `一共有幾${u}？` })
+            ],
+            take: [
+                (a, b, n, u) => ({ base: `準備了 ${a} ${u}${n}`, change: `，客人買走 ${b} ${u}`, q: `還剩下幾${u}？` }),
+                (a, b, n, u) => ({ base: `準備了 ${a} ${u}${n}`, change: `，賣出 ${b} ${u}`, q: `還剩下幾${u}？` }),
+                (a, b, n, u) => ({ base: `準備了 ${a} ${u}${n}`, change: `，送給小朋友 ${b} ${u}`, q: `還剩下幾${u}？`, needs: "give" }),
+                (a, b, n, u) => ({ base: `準備了 ${a} ${u}${n}`, change: `，不小心弄丟了 ${b} ${u}`, q: `還剩下幾${u}？`, needs: "lose" }),
+                (a, b, n, u) => ({ base: `準備了 ${a} ${u}${n}`, change: `，被小朋友吃掉 ${b} ${u}`, q: `還剩下幾${u}？`, foodOnly: true })
+            ],
+            compare: [
+                (a, b, n, u, it) => ({ cmode: "more", base: `擺了${it.pair[0]}${n} ${a} ${u}`, change: `，${it.pair[1]}${n} ${b} ${u}`, q: `${it.pair[0]}${n}比${it.pair[1]}${n}多幾${u}？` }),
+                (a, b, n, u, it) => ({ cmode: "less", base: `擺了${it.pair[0]}${n} ${a} ${u}`, change: `，${it.pair[1]}${n} ${b} ${u}`, q: `${it.pair[1]}${n}比${it.pair[0]}${n}少幾${u}？` }),
+                (a, b, n, u, it) => ({ cmode: "need", base: `接到訂單，客人訂了 ${a} ${u}${n}`, change: `，已經${it.v}好 ${b} ${u}`, q: `還要再${it.v}幾${u}？` }),
+                (a, b, n, u) => ({ cmode: "need", base: `準備擺滿 ${a} ${u}${n}`, change: `，已經擺了 ${b} ${u}`, q: `還差幾${u}？` })
+            ]
+        };
+        const CH = { total: 6, idx: 0, list: [], phase: "judge", wrongJudge: 0, wrongAns: 0, results: [], rec: [], locked: false, pickIdx: 0, story: { d1: null, d2: null, d3: null, rater: "老師" }, summary: null };
+
+        function chPick(arr, avoid) {
+            let v;
+            do { v = arr[Math.floor(Math.random() * arr.length)]; } while (avoid !== undefined && v === avoid && arr.length > 1);
+            return v;
+        }
+        function chShuffle(arr) {
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        function chBuildList() {
+            const allKinds = ["add", "combine", "take", "compare"];
+            // 四種題型各至少出現一次，另外兩題隨機
+            const kinds = chShuffle([...allKinds, chPick(allKinds), chPick(allKinds)]);
+            const list = [];
+            let lastWho, lastWhen, lastItem; const lastTpl = {};
+            kinds.forEach(kind => {
+                const type = (kind === "add" || kind === "combine") ? "add" : "sub";
+                let a, b;
+                if (type === "add") {
+                    a = Math.floor(Math.random() * 8) + 1;
+                    b = Math.floor(Math.random() * (10 - a)) + 1;
+                } else if (kind === "compare") {
+                    a = Math.floor(Math.random() * 8) + 3;
+                    b = Math.floor(Math.random() * (a - 1)) + 1;
+                } else {
+                    a = Math.floor(Math.random() * 8) + 3;
+                    b = Math.random() < 0.18 ? a : Math.floor(Math.random() * (a - 1)) + 1;
+                }
+                const who = chPick(CH_WHO, lastWho), when = chPick(CH_WHEN, lastWhen);
+                const item = chPick(CH_ITEMS, lastItem);
+                const where = "耶誕市集的" + item.stall;
+                lastWho = who; lastWhen = when; lastItem = item;
+                const tpls = CH_TPL[kind];
+                let ti, t;
+                do {
+                    ti = Math.floor(Math.random() * tpls.length);
+                    t = tpls[ti](a, b, item.name, item.unit, item);
+                } while ((ti === lastTpl[kind] && tpls.length > 1) || (t.foodOnly && !item.food) || (t.needs && !item[t.needs]));
+                lastTpl[kind] = ti;
+                const ans = type === "add" ? a + b : a - b;
+                list.push({ kind, type, a, b, who, when, where, item, ans, base: t.base, change: t.change, q: t.q, cmode: t.cmode || "" });
+            });
+            return list;
+        }
+
+        function chStoryParts(it) {
+            return [
+                { c: "when", s: it.when }, { c: "", s: "，" },
+                { c: "who", s: it.who }, { c: "", s: "在" },
+                { c: "where", s: it.where },
+                { c: "what", s: it.base },
+                { c: "what key", s: it.change },
+                { c: "", s: "，" }, { c: "q", s: it.q }
+            ];
+        }
+        // 關鍵字：答錯時閃爍提醒（又、一共、剩下、比較…），平常不標示
+        const CH_KEYWORDS = {
+            add: ["又", "一共", "現在"],
+            combine: ["合起來", "一共"],
+            take: ["買走", "賣出", "送給", "弄丟", "吃掉", "還剩下"],
+            compare: ["多幾", "少幾", "比", "還要再", "還差"]
+        };
+        function chKeyHTML(text, kws) {
+            const re = new RegExp("(" + kws.slice().sort((x, y) => y.length - x.length).join("|") + ")", "g");
+            let out = "", last = 0, m;
+            while ((m = re.exec(text))) {
+                if (m.index > last) out += renderZhuyin(text.slice(last, m.index));
+                out += `<span class="kword">${renderZhuyin(m[0])}</span>`;
+                last = m.index + m[0].length;
+            }
+            if (last < text.length) out += renderZhuyin(text.slice(last));
+            return out;
+        }
+        function chStoryHTML(it) {
+            const kws = CH_KEYWORDS[it.kind];
+            return chStoryParts(it).map(p => {
+                const inner = (p.c.includes("what") || p.c === "q") ? chKeyHTML(p.s, kws) : renderZhuyin(p.s);
+                return `<span class="e-${p.c.replace(" ", " e-")}">${inner}</span>`;
+            }).join("");
+        }
+
+        function chSay(text) {
+            document.getElementById("chSanta").innerHTML = renderZhuyin(text);
+        }
+
+        function chRenderLegend() {
+            document.getElementById("chLegend").innerHTML =
+                `<span class="chip e-who">${renderZhuyin("誰")}</span>` +
+                `<span class="chip e-when">${renderZhuyin("什麼時候")}</span>` +
+                `<span class="chip e-where">${renderZhuyin("什麼地方")}</span>` +
+                `<span class="chip e-what">${renderZhuyin("什麼事")}</span>`;
+        }
+
+        function chRenderProgress() {
+            let h = "";
+            for (let i = 0; i < CH.total; i++) {
+                const st = i < CH.idx ? (CH.results[i] === 0 ? "gold" : "done") : (i === CH.idx ? "now" : "");
+                h += `<span class="dot ${st}">${i < CH.idx ? "★" : (i + 1)}</span>`;
+            }
+            document.getElementById("chProgress").innerHTML = h;
+        }
+
+        function chVisualHTML(it) {
+            const c = '<i class="sc"></i>';
+            if (it.kind === "add" || it.kind === "combine") return `<span class="grp">${c.repeat(it.a)}</span><span class="grp alt">${c.repeat(it.b)}</span>`;
+            if (it.kind === "take") return `<span class="grp">${c.repeat(it.a - it.b)}<span class="gone">${c.repeat(it.b)}</span></span>`;
+            // 比較型：上下兩排靠左對齊，一對一拉線，多出來的標示出來
+            let top = "", mid = "", bot = "";
+            for (let i = 0; i < it.a; i++) top += `<span class="cc ${i >= it.b ? "extra" : ""}" style="grid-column:${i + 2};grid-row:1">${c}</span>`;
+            for (let i = 0; i < it.b; i++) {
+                mid += `<span class="cl" style="grid-column:${i + 2};grid-row:2"></span>`;
+                bot += `<span class="cc" style="grid-column:${i + 2};grid-row:3">${c}</span>`;
+            }
+            return `<div class="cmp" style="--n:${it.a}">
+                <span class="tag" style="grid-column:1;grid-row:1">${renderZhuyin(it.cmode === "need" ? "需要" : it.item.pair[0])}</span>${top}${mid}
+                <span class="tag" style="grid-column:1;grid-row:3">${renderZhuyin(it.cmode === "need" ? "已準備" : it.item.pair[1])}</span>${bot}
+            </div>`;
+        }
+
+        function chRenderQuestion() {
+            const it = CH.list[CH.idx];
+            CH.phase = "judge"; CH.wrongJudge = 0; CH.wrongAns = 0; CH.locked = false;
+            { const bd = document.getElementById("chBody"); if (bd) bd.classList.remove("solving"); }
+            chRenderProgress();
+            document.getElementById("chStory").innerHTML = chStoryHTML(it);
+            document.getElementById("chStep").innerHTML = "";
+            document.getElementById("chArea").innerHTML = `
+                <div class="ch-judge">
+                    <button type="button" class="ch-judge-btn add" data-op="add"><b>＋</b><span>${renderZhuyin("加法")}</span></button>
+                    <button type="button" class="ch-judge-btn sub" data-op="sub"><b>－</b><span>${renderZhuyin("減法")}</span></button>
+                </div>`;
+            if (CH.idx === 0) chSay("歡迎來逛耶誕市集！先讀故事，找一找誰、什麼時候、什麼地方、發生什麼事，再判斷要加還是減喔！");
+            else chSay("下一題！先讀故事，再判斷要加還是減！");
+        }
+
+        function chChoices(it) {
+            const opp = it.type === "add" ? Math.abs(it.a - it.b) : it.a + it.b;
+            const set = new Set([it.ans]);
+            if (opp !== it.ans && opp >= 0 && opp <= 10) set.add(opp);
+            [1, -1, 2, -2].forEach(d => { if (set.size < 3 && it.ans + d >= 0 && it.ans + d <= 10) set.add(it.ans + d); });
+            return chShuffle([...set].slice(0, 3));
+        }
+
+        function chRenderSolve() {
+            const it = CH.list[CH.idx];
+            CH.phase = "solve"; CH.locked = false;
+            const sign = it.type === "add" ? "＋" : "－";
+            const isAddViz = it.kind === "add" || it.kind === "combine";
+            document.getElementById("chStep").innerHTML = "";
+            document.getElementById("chArea").innerHTML = `
+                <div class="ch-chosen ${it.type}">${renderZhuyin(it.type === "add" ? "用加法" : "用減法")} ✓ <span class="kind">${renderZhuyin(CH_KIND_NAME[it.kind])}</span></div>
+                ${isAddViz ? "" : `<div class="ch-visual">${chVisualHTML(it)}</div>`}
+                <div class="ch-eq ${isAddViz ? "zv" : ""}">
+                    ${isAddViz ? `<span class="vg g1">${'<i class="sc"></i>'.repeat(it.a)}</span><span></span><span class="vg g2">${'<i class="sc"></i>'.repeat(it.b)}</span><span></span><span></span>` : ""}
+                    <span class="num n1">${it.a}</span><span class="op">${sign}</span><span class="num n2">${it.b}</span><span class="op">＝</span><span class="num ans" id="chAns">？</span>
+                </div>
+                ${appState.isWhiteboardMode
+                    ? `<div class="ch-wb-row">
+                           <button type="button" class="ch-wb-btn" id="chWbShow"><span>🙌</span><span>${renderZhuyin("小白板舉起來！")}</span></button>
+                           <button type="button" class="ch-wb-btn reveal" id="chWbReveal"><span>🎁</span><span>${renderZhuyin("揭曉答案")}</span></button>
+                       </div>`
+                    : `<div class="ch-choices" id="chChoices">${chChoices(it).map(n => `<button type="button" class="ch-choice" data-n="${n}">${n}</button>`).join("")}</div>`}
+                <div class="ch-next-row"><button type="button" class="ch-next hidden" id="chNext"></button></div>`;
+            document.getElementById("chBody") && document.getElementById("chBody").classList.add("solving");
+        }
+
+        // 全班小白板模式：不出現選項，老師帶全班舉板、揭曉答案
+        function chWbShow() {
+            if (CH.locked || CH.phase !== "solve") return;
+            audio.playBoardLiftFanfare();
+            chSay("大家把算式和答案寫在小白板上，一起舉起來！老師看一看，再按「揭曉答案」。");
+            const b = document.getElementById("chWbShow");
+            if (b) b.classList.add("done");
+        }
+        function chWbReveal() {
+            if (CH.locked || CH.phase !== "solve") return;
+            const it = CH.list[CH.idx];
+            CH.locked = true; CH.phase = "done";
+            audio.playBoardLiftFanfare();
+            const ansEl = document.getElementById("chAns");
+            ansEl.textContent = it.ans; ansEl.classList.add("shown");
+            document.querySelectorAll(".ch-wb-btn").forEach(b => b.disabled = true);
+            const sign = it.type === "add" ? "加" : "減";
+            chSay(it.ans === 0 ? `答案揭曉！${it.a} 減 ${it.b} 等於 0，全部都沒有了！` : `答案揭曉！${it.a} ${sign} ${it.b} 等於 ${it.ans}！${chResultTail(it)}`);
+            launchSnowConfetti(30);
+            CH.results[CH.idx] = CH.wrongJudge + CH.wrongAns;
+            CH.rec[CH.idx] = { wj: CH.wrongJudge, wa: CH.wrongAns };
+            const nx = document.getElementById("chNext");
+            nx.classList.remove("hidden");
+            nx.innerHTML = renderZhuyin(CH.idx === CH.total - 1 ? "完成！去編故事 ➔" : "下一題 ➔");
+            setTimeout(() => nx.scrollIntoView({ block: "nearest", behavior: "smooth" }), 80);
+        }
+
+        function chResultTail(it) {
+            const u = it.item.unit;
+            if (it.kind === "compare") return it.cmode === "need" ? `還要再 ${it.ans} ${u}！` : (it.cmode === "less" ? `少了 ${it.ans} ${u}！` : `多了 ${it.ans} ${u}！`);
+            return "";
+        }
+
+        function chJudge(op) {
+            if (CH.locked || CH.phase !== "judge") return;
+            const it = CH.list[CH.idx];
+            if (op === it.type) {
+                audio.playSleighChime();
+                document.getElementById("chStory").classList.remove("flash");
+                chSay({ add: "答對了！東西變多了，要用加法！", combine: "答對了！兩邊合起來，要用加法！", take: "答對了！東西變少了，要用減法！", compare: "答對了！比一比多幾個、還差幾個，也是用減法！" }[it.kind]);
+                chRenderSolve();
+            } else {
+                CH.wrongJudge++;
+                audio.playGentleBounce();
+                document.getElementById("chStory").classList.add("flash");
+                chSay("看看閃爍的關鍵字，再想一想！");
+                const btn = document.querySelector(`.ch-judge-btn[data-op="${op}"]`);
+                if (btn) { btn.classList.add("wrong"); }
+            }
+        }
+
+        function chAnswer(n, btn) {
+            if (CH.locked || CH.phase !== "solve") return;
+            const it = CH.list[CH.idx];
+            if (n === it.ans) {
+                CH.locked = true; CH.phase = "done";
+                audio.playBoardLiftFanfare();
+                btn.classList.add("correct");
+                const ansEl = document.getElementById("chAns");
+                ansEl.textContent = it.ans; ansEl.classList.add("shown");
+                document.querySelectorAll(".ch-choice").forEach(b => b.disabled = true);
+                const sign = it.type === "add" ? "加" : "減";
+                chSay(it.ans === 0 ? `太棒了！${it.a} 減 ${it.b} 等於 0，全部都沒有了！` : `太棒了！${it.a} ${sign} ${it.b} 等於 ${it.ans}！${chResultTail(it)}`);
+                launchSnowConfetti(30);
+                CH.results[CH.idx] = CH.wrongJudge + CH.wrongAns;
+                CH.rec[CH.idx] = { wj: CH.wrongJudge, wa: CH.wrongAns };
+                const nx = document.getElementById("chNext");
+                nx.classList.remove("hidden");
+                nx.innerHTML = renderZhuyin(CH.idx === CH.total - 1 ? "完成！去編故事 ➔" : "下一題 ➔");
+                setTimeout(() => nx.scrollIntoView({ block: "nearest", behavior: "smooth" }), 80);
+            } else {
+                CH.wrongAns++;
+                audio.playGentleBounce();
+                btn.classList.add("wrong"); btn.disabled = true;
+                chSay(it.type === "add" ? "再算算看，加法是把兩邊合起來喔！看看上面的圖。" : (it.kind === "compare" ? "再算算看，比一比多幾個、還差幾個，是用大的數減小的數喔！看看上面的圖。" : "再算算看，減法是把拿走的去掉喔！看看上面的圖。"));
+            }
+        }
+
+        function chNext() {
+            audio.playClick();
+            if (CH.idx >= CH.total - 1) { chShowFinish(); return; }
+            CH.idx++;
+            chRenderQuestion();
+        }
+
+        function chEqText(it) { return `${it.a} ${it.type === "add" ? "＋" : "－"} ${it.b} ＝ ${it.ans}`; }
+
+
+        /* ==========================================================================
+           故事表現評量：三個面向，各分精熟／基礎／待加強（2／1／0 分，共 6 分）
+           ① 故事情境符合加減法  ② 數量與算式正確  ③ 能說明自己的解題想法
+           評量者可選老師、同學或自己，點選等級後即時產生建議與學習紀錄
+           ========================================================================== */
+        const SR_DIMS = [
+            { key: "d1", icon: "📖", kid: "故事裡有加法或減法嗎？", name: "故事情境符合加減法", ask: "故事有沒有符合加法或減法？",
+              lv: ["故事有「變多、合起來」或「變少、比一比」，和算式的加減一致。", "故事有情境，但加減的意思不太清楚，需要提醒。", "故事和算式沒有關係，或只有數字、沒有情境。"],
+              tip: "想一想：故事裡是「變多、合起來」，還是「變少、比一比」？要和算式的加減一樣。" },
+            { key: "d2", icon: "🔢", kid: "數字和算式對不對？", name: "數量與算式正確", ask: "故事的數字和算式對不對？",
+              lv: ["故事裡的數字和算式相同，答案和單位都正確。", "數字和算式大致正確，有一處需要修正（例如漏了單位或答案算錯）。", "數字和算式對不起來，需要重新對照。"],
+              tip: "把故事裡的數字圈起來，對照算式，再檢查答案和單位。" },
+            { key: "d3", icon: "💬", kid: "我會說出怎麼想的嗎？", name: "說明解題想法", ask: "能不能說出你是怎麼想的？",
+              lv: ["能清楚說出「我用加（減）法，因為…」，並說明數字怎麼來。", "能說出算式和答案，但說不出原因，需要提示。", "只說答案或說不清楚，需要老師帶著說。"],
+              tip: "用句型說說看：我用（加／減）法，因為…；算式是…；答案是…。" }
+        ];
+        const SR_LEVELS = [{ pts: 2, icon: "⭐", name: "精熟", key: "master" }, { pts: 1, icon: "👍", name: "基礎", key: "basic" }, { pts: 0, icon: "🌱", name: "待加強", key: "grow" }];
+
+        function srLevelOfTotal(t) {
+            if (t >= 5) return { key: "master", icon: "🌟", name: "精熟" };
+            if (t >= 3) return { key: "basic", icon: "👍", name: "基礎" };
+            return { key: "grow", icon: "🌱", name: "待加強" };
+        }
+
+        function srRatingHTML() {
+            const rows = SR_DIMS.map(d => `
+                <div class="sr-row">
+                    <div class="sr-q"><b>${d.icon} ${renderZhuyin(d.kid)}</b></div>
+                    <div class="sr-btns">${SR_LEVELS.map(l => `<button type="button" class="sr-btn ${l.key} ${CH.story[d.key] === l.pts ? "on" : ""}" data-dim="${d.key}" data-pts="${l.pts}" title="${d.lv[2 - l.pts]}">${l.icon} ${renderZhuyin(l.name)}</button>`).join("")}</div>
+                </div>`).join("");
+            const raters = ["老師", "同學", "自己"].map(r => `<button type="button" class="sr-rater ${CH.story.rater === r ? "on" : ""}" data-r="${r}">${renderZhuyin(r)}</button>`).join("");
+            const rubric = `<details class="sr-rubric"><summary>評量規準說明（老師用）</summary>
+                <table><thead><tr><th>面向</th><th>精熟（2分）</th><th>基礎（1分）</th><th>待加強（0分）</th></tr></thead><tbody>
+                ${SR_DIMS.map(d => `<tr><th>${d.name}</th><td>${d.lv[0]}</td><td>${d.lv[1]}</td><td>${d.lv[2]}</td></tr>`).join("")}
+                </tbody></table>
+                <p>三面向合計 6 分：5～6 分精熟、3～4 分基礎、0～2 分待加強。</p></details>`;
+            return `
+                <div class="sr-head"><span class="sr-who"><span class="sr-who-label">${renderZhuyin("評量的人：")}</span><span class="sr-raters">${raters}</span></span></div>
+                ${rows}
+                <div class="sr-summary" id="srSummary"></div>
+                ${rubric}`;
+        }
+
+        function srRefresh() {
+            document.querySelectorAll(".sr-btn").forEach(b => b.classList.toggle("on", CH.story[b.dataset.dim] === Number(b.dataset.pts)));
+            document.querySelectorAll(".sr-rater").forEach(b => b.classList.toggle("on", CH.story.rater === b.dataset.r));
+            const box = document.getElementById("srSummary");
+            const done = SR_DIMS.every(d => CH.story[d.key] !== null);
+            if (!done) { box.innerHTML = ""; CH.summary = null; return; }
+            const total = SR_DIMS.reduce((a, d) => a + CH.story[d.key], 0);
+            const lv = srLevelOfTotal(total);
+            const weak = SR_DIMS.filter(d => CH.story[d.key] < 2);
+            const tips = weak.length ? weak.map(d => d.tip).join(" ") : "故事、算式和說明都很棒！可以分享給全班聽。";
+            const lvName = (pts) => SR_LEVELS.find(l => l.pts === pts).name;
+            const calc = CH.calc || {};
+            const text = [
+                "【耶誕市集綜合考驗　學習紀錄】",
+                `數學計算：${calc.lvName || ""} ${calc.score ?? ""}/${PERF_MAX}（判斷加減 ${calc.judge || ""}；解題計算 ${calc.solve || ""}）`,
+                `題型：${calc.kinds || ""}`,
+                `故事表現（評量者：${CH.story.rater}）：` + SR_DIMS.map(d => `${d.name}－${lvName(CH.story[d.key])}`).join("；") + `；合計 ${total}/6 ${lv.name}`,
+                `建議：${tips}`
+            ].join("\n");
+            CH.summary = text;
+            box.innerHTML = `
+                <div class="perf-level ${lv.key}">${lv.icon} ${renderZhuyin("故事表現")} ${renderZhuyin(lv.name)}　${total} / 6</div>
+                <div class="perf-sug">${renderZhuyin(tips)}</div>
+                <button type="button" class="ch-next ghost" id="srCopy">📋 ${renderZhuyin("複製學習紀錄")}</button>
+                <textarea class="sr-text hidden" id="srText" readonly></textarea>`;
+        }
+
+        function srCopy() {
+            audio.playClick();
+            const ta = document.getElementById("srText");
+            ta.value = CH.summary || "";
+            const done = () => { const b = document.getElementById("srCopy"); if (b) b.innerHTML = "✅ " + renderZhuyin("已複製"); };
+            const fallback = () => { ta.classList.remove("hidden"); ta.focus(); ta.select(); try { document.execCommand("copy"); done(); } catch (e) { /* 請手動複製 */ } };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(ta.value).then(done).catch(fallback);
+            } else fallback();
+        }
+
+
+        function chFinPick(i) {
+            CH.pickIdx = i;
+            const it = CH.list[i];
+            document.querySelectorAll(".fin-chip").forEach((el, k) => el.classList.toggle("on", k === i));
+            document.getElementById("finPick").innerHTML = `
+                <div class="fin-eq">${chEqText(it)}</div>
+                <div class="fin-example"><em>${renderZhuyin("範例")}</em><div>${chStoryHTML(it)}</div></div>`;
+        }
+
+        function chShowFinish() {
+            audio.playBoardLiftFanfare();
+            launchSnowConfetti(70);
+            const pts = CH.results.map(n => perfQPoints(n));
+            const score = pts.reduce((a, b) => a + b, 0);
+            const lv = perfLevelOf(score);
+            const judgeOk = CH.rec.filter(r => r.wj === 0).length;
+            const solveOk = CH.rec.filter(r => r.wa === 0).length;
+            const jl = perfCountLevel(judgeOk), sl = perfCountLevel(solveOk);
+            let sug;
+            if (jl.key !== "master" && judgeOk <= solveOk) sug = "多讀幾次故事，找出「又」「一共」「吃掉」「送給」「多幾個」這些關鍵句，再判斷加或減。";
+            else if (sl.key !== "master") sug = "判斷很棒！列好算式後，看著圖一步一步數，算得更準。";
+            else if (lv.key === "master") sug = "判斷和解題都很棒！選一個算式，編一段聖誕小故事吧！";
+            else sug = "再玩一次，目標是判斷和解題都一次就對。";
+            CH.calc = {
+                score, lvName: lv.name,
+                judge: `${judgeOk}/6 ${jl.name}`, solve: `${solveOk}/6 ${sl.name}`,
+                kinds: Object.keys(CH_KIND_NAME).map(k => {
+                    const idxs = CH.list.map((it, i) => it.kind === k ? i : -1).filter(i => i >= 0);
+                    if (!idxs.length) return "";
+                    return CH_KIND_NAME[k] + (idxs.every(i => CH.rec[i] && CH.rec[i].wj + CH.rec[i].wa === 0) ? "✓" : "加油");
+                }).filter(Boolean).join("、")
+            };
+            const kindChips = Object.keys(CH_KIND_NAME).map(k => {
+                const idxs = CH.list.map((it, i) => it.kind === k ? i : -1).filter(i => i >= 0);
+                if (!idxs.length) return "";
+                const ok = idxs.every(i => CH.rec[i] && CH.rec[i].wj + CH.rec[i].wa === 0);
+                return `<span class="kchip ${ok ? "ok" : "try"}">${renderZhuyin(CH_KIND_NAME[k])} ${ok ? "✓" : "加油"}</span>`;
+            }).join("");
+            const eqChips = CH.list.map((it, i) => `<button type="button" class="fin-chip ${i === 0 ? "on" : ""}" data-i="${i}">${chEqText(it)}</button>`).join("");
+            document.getElementById("chPlay").classList.add("hidden");
+            const f = document.getElementById("chFinish");
+            f.classList.remove("hidden");
+            f.innerHTML = `
+              <div id="finStep1">
+                <div class="fin-head">
+                    <div class="fin-title">${renderZhuyin("故事延伸創作")}</div>
+                    <div class="fin-stepdots"><span class="on"></span><span></span></div>
+                </div>
+                <p class="fin-tip">${renderZhuyin("延伸任務：選一個算式，編一段聖誕小故事。可以說一說，也可以寫在小白板上！")}</p>
+                <div class="fin-chips">${eqChips}</div>
+                <div id="finPick"></div>
+                <div class="fin-four">
+                    <div class="box who"><b>${renderZhuyin("誰")}</b></div>
+                    <div class="box when"><b>${renderZhuyin("什麼時候")}</b></div>
+                    <div class="box where"><b>${renderZhuyin("什麼地方")}</b></div>
+                    <div class="box what"><b>${renderZhuyin("什麼事")}</b></div>
+                </div>
+                <div class="fin-remind">${renderZhuyin("小提醒：故事裡要有數字，說完還要寫出算式和答案喔！")}</div>
+                <div class="fin-btns">
+                    <button type="button" class="ch-next" id="finToRate">${renderZhuyin("故事說完了，來評一評")} ➔</button>
+                </div>
+              </div>
+              <div id="finStep2" class="hidden">
+                <div class="fin-head">
+                    <div class="fin-title">${renderZhuyin("故事表現評量")}</div>
+                    <div class="fin-stepdots"><span></span><span class="on"></span></div>
+                </div>
+                <div class="fin-rate" id="finRate">${srRatingHTML()}</div>
+                <div class="fin-btns">
+                    <button type="button" class="ch-next ghost" id="finBack">◀ ${renderZhuyin("回故事")}</button>
+                    <button type="button" class="ch-next ghost" id="chHome">🏠 ${renderZhuyin("回主畫面")}</button>
+                    <button type="button" class="ch-next" id="chAgain">${renderZhuyin("再玩一次")}</button>
+                </div>
+              </div>`;
+            const finGo = (n) => {
+                document.getElementById("finStep1").classList.toggle("hidden", n !== 1);
+                document.getElementById("finStep2").classList.toggle("hidden", n !== 2);
+                audio.playClick();
+                const fin = document.getElementById("chFinish"); if (fin) fin.scrollTop = 0;
+                window.scrollTo({ top: 0 });
+            };
+            document.getElementById("finToRate").addEventListener("click", () => finGo(2));
+            document.getElementById("finBack").addEventListener("click", () => finGo(1));
+            chFinPick(0);
+            document.getElementById("chHome").addEventListener("click", returnToLobby);
+            document.getElementById("chAgain").addEventListener("click", () => { audio.playClick(); startChallenge(true); });
+            chShowResultModal({ lv, score, pts, jl, sl, judgeOk, solveOk, kindChips, sug });
+        }
+
+        // 最後一題完成後，像加減法練習一樣先跳出成績，再進入故事延伸創作
+        function chShowResultModal(r) {
+            const old = document.getElementById("chResultModal");
+            if (old) old.remove();
+            const santa = document.querySelector("#celebrationModal .modal-santa-row");
+            const m = document.createElement("div");
+            m.className = "modal-backdrop";
+            m.id = "chResultModal";
+            m.setAttribute("role", "dialog");
+            m.setAttribute("aria-modal", "true");
+            m.innerHTML = `
+                <div class="modal-box">
+                    <div class="modal-emoji modal-santa-row">${santa ? santa.innerHTML : "🎅"}</div>
+                    <h2 class="modal-title">${renderZhuyin("太厲害了！綜合考驗完成囉！")}</h2>
+                    <p class="modal-text">${renderZhuyin(appState.isWhiteboardMode ? "全班一起完成了耶誕市集的六題挑戰，大家都好棒！聖誕老公公給每個人一個大大的讚！" : "你完成了耶誕市集的六題挑戰，聖誕老公公給你一個大大的讚！")}</p>
+                    ${appState.isWhiteboardMode ? "" : `<div class="modal-perf">
+                        <div class="perf-level ${r.lv.key}">${r.lv.icon} ${renderZhuyin(r.lv.name)}　${r.score} / ${PERF_MAX}</div>
+                        <div class="perf-dots">${perfDotsHTML(r.pts)}</div>
+                        <div class="perf-dims">
+                            <span>${renderZhuyin("判斷加減：")}<b class="${r.jl.key}">${renderZhuyin(r.jl.name)}</b> <i>${r.judgeOk}/6</i></span>
+                            <span>${renderZhuyin("解題計算：")}<b class="${r.sl.key}">${renderZhuyin(r.sl.name)}</b> <i>${r.solveOk}/6</i></span>
+                        </div>
+                        <div class="perf-kinds">${r.kindChips}</div>
+                        <div class="perf-sug">${renderZhuyin(r.sug)}</div>
+                        ${perfRubricHTML()}
+                    </div>`}
+                    <div class="modal-btn-group">
+                        <button type="button" class="big-cta-btn btn-pick-stage" id="chResStory" style="grid-column: 1 / -1;"><span>✏️</span><span>${renderZhuyin("編聖誕小故事")}</span></button>
+                        <button type="button" class="big-cta-btn btn-cheer-wb" id="chResHome"><span>🏠</span><span>${renderZhuyin("回主畫面")}</span></button>
+                        <button type="button" class="big-cta-btn btn-next-q" id="chResAgain"><span>${renderZhuyin("再玩一次")}</span></button>
+                    </div>
+                </div>`;
+            document.body.appendChild(m);
+            const close = () => { m.classList.remove("show"); setTimeout(() => m.remove(), 250); };
+            m.querySelector("#chResStory").classList.add("flash");
+            m.querySelector("#chResStory").addEventListener("click", () => { audio.playClick(); close(); window.scrollTo({ top: 0 }); });
+            m.querySelector("#chResHome").addEventListener("click", () => { close(); returnToLobby(); });
+            m.querySelector("#chResAgain").addEventListener("click", () => { audio.playClick(); close(); startChallenge(true); });
+            requestAnimationFrame(() => m.classList.add("show"));
+        }
+
+        function startChallenge(isRestart) {
+            if (!isRestart) audio.playBoardLiftFanfare();
+            clearAllTimers();
+            appState.view = "challenge";
+            CH.list = chBuildList(); CH.idx = 0; CH.results = []; CH.rec = [];
+            CH.story = { d1: null, d2: null, d3: null, rater: "老師" };
+            document.getElementById("lobbyScreen").classList.add("hidden");
+            document.getElementById("lobbyBrandGroup").classList.add("hidden");
+            document.getElementById("practiceScreen").classList.add("hidden");
+            document.getElementById("celebrationModal").classList.remove("show");
+            { const rm = document.getElementById("chResultModal"); if (rm) rm.remove(); }
+            const scr = document.getElementById("challengeScreen");
+            scr.classList.remove("hidden");
+            document.getElementById("chPlay").classList.remove("hidden");
+            document.getElementById("chFinish").classList.add("hidden");
+            document.getElementById("topHomeBtn").classList.remove("hidden");
+            const opBadge = document.getElementById("practiceOpBadge");
+            opBadge.classList.remove("hidden", "add-badge", "sub-badge");
+            opBadge.classList.add("star-badge");
+            document.getElementById("practiceOpIcon").textContent = "⭐";
+            document.getElementById("practiceOpZhuyin").innerHTML = renderZhuyin("綜合考驗");
+            chRenderLegend();
+            chRenderQuestion();
+            window.scrollTo({ top: 0 });
+        }
+
+
+        function portalTitleHTML(kick, main) {
+            return '<span class="pt-kick">' + renderZhuyin(kick) + '</span><span class="pt-main">' + renderZhuyin(main) + '</span>';
+        }
+        function portalDescHTML(sentence, chips) {
+            return '<span class="pd-line">' + renderZhuyin(sentence) + '</span><span class="pd-chips">' +
+                chips.map(c => '<span class="pd-chip">' + renderZhuyin(c) + '</span>').join('') + '</span>';
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            document.getElementById("portalChTitleZhuyin").innerHTML = portalTitleHTML("耶誕市集", "綜合考驗");
+            document.getElementById("portalChDescZhuyin").innerHTML = portalDescHTML("先判斷要加還是減，再解題！", ["加減判斷", "解題", "編故事"]);
+            document.getElementById("portalChCtaZhuyin").innerHTML = renderZhuyin("進入綜合考驗 ➔");
+            const card = document.getElementById("enterChallengeBtn");
+            card.addEventListener("click", () => startChallenge(false));
+            card.addEventListener("keydown", (e) => {
+                if (e.key === "Enter" || e.key === " ") { e.preventDefault(); startChallenge(false); }
+            });
+            document.getElementById("challengeScreen").addEventListener("click", (e) => {
+                const jb = e.target.closest(".ch-judge-btn");
+                if (jb) { chJudge(jb.dataset.op); return; }
+                const cb = e.target.closest(".ch-choice");
+                if (cb) { chAnswer(Number(cb.dataset.n), cb); return; }
+                if (e.target.closest("#chWbShow")) { chWbShow(); return; }
+                if (e.target.closest("#chWbReveal")) { chWbReveal(); return; }
+                const sb = e.target.closest(".sr-btn");
+                if (sb) { audio.playClick(); CH.story[sb.dataset.dim] = Number(sb.dataset.pts); srRefresh(); return; }
+                const sr = e.target.closest(".sr-rater");
+                if (sr) { audio.playClick(); CH.story.rater = sr.dataset.r; srRefresh(); return; }
+                if (e.target.closest("#srCopy")) { srCopy(); return; }
+                const fc = e.target.closest(".fin-chip");
+                if (fc) { audio.playClick(); chFinPick(Number(fc.dataset.i)); return; }
+                if (e.target.closest("#chNext")) chNext();
             });
         });
     </script>
