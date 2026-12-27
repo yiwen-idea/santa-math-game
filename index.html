@@ -3494,6 +3494,198 @@
         @supports (zoom: 1) {
             .zy-box { font-size: 1.26em; zoom: 0.33333; }
         }
+
+        /* 手機／平板直立：大廳最上面的主標題要像「主標題」——放大、置中、分成兩行（電腦版維持一行） */
+        .ttl-br { display: none; }
+        @media (max-width: 860px) {
+            body:has(#lobbyScreen:not(.hidden)) .ttl-br { display: inline; }
+            body:has(#lobbyScreen:not(.hidden)) #lobbyBrandGroup { width: 100%; justify-content: center; }
+            body:has(#lobbyScreen:not(.hidden)) #appTitleZhuyin {
+                flex: 1 1 100%; display: block; text-align: center; font-weight: 900; line-height: 1.5;
+                font-size: clamp(1rem, calc((100vw - 28px) / 17), 2.4rem);
+                color: #FFF3D6; letter-spacing: .02em; text-shadow: 0 2px 0 rgba(60,20,10,.35);
+            }
+        }
+
+        /* ===== 手機：練習／考驗畫面上方控制區重新排版（乾淨、大方、好按）===== */
+        @media (max-width: 600px) {
+            body:has(#lobbyScreen.hidden) .top-nav-row {
+                display: grid !important; grid-template-columns: auto minmax(0, 1fr) auto;
+                grid-template-areas: "home title sound" "mode mode mode";
+                gap: 10px 8px; align-items: center; padding: 10px 14px 4px !important; min-height: 0 !important;
+            }
+            body:has(#lobbyScreen.hidden) .top-left-group,
+            body:has(#lobbyScreen.hidden) .top-controls { display: contents !important; }
+            body:has(#lobbyScreen.hidden) #topHomeBtn { grid-area: home; padding: 5px 9px; font-size: .74rem; border-radius: 999px; white-space: nowrap; }
+            body:has(#lobbyScreen.hidden) #practiceOpBadge { grid-area: title; justify-self: center; padding: 4px 10px; font-size: .84rem; white-space: nowrap; min-width: 0; font-weight: 900; border-radius: 999px; box-shadow: 0 3px 0 rgba(0,0,0,.2); }
+            body:has(#lobbyScreen.hidden) #soundToggleBtn { grid-area: sound; padding: 6px 12px; font-size: 1.1rem; border-radius: 999px; }
+            body:has(#lobbyScreen.hidden) #soundTextZhuyin { display: none !important; }
+            body:has(#lobbyScreen.hidden) #practiceOpIcon { display: none !important; }
+            body:has(#lobbyScreen.hidden) .top-controls .teaching-mode-card {
+                grid-area: mode; width: 100%; box-sizing: border-box; margin: 0; padding: 4px;
+                background: rgba(255, 243, 214, .16); border: 2px solid rgba(255, 243, 214, .35); border-radius: 999px; box-shadow: none;
+            }
+            body:has(#lobbyScreen.hidden) .teaching-mode-caption { display: none !important; }
+            body:has(#lobbyScreen.hidden) .teaching-mode-card .seg-pill-group { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; width: 100%; background: none; border: none; padding: 0; box-shadow: none; }
+            body:has(#lobbyScreen.hidden) .teaching-mode-card .seg-btn {
+                justify-content: center; padding: 8px 6px; border-radius: 999px; font-size: .92rem; font-weight: 900;
+                background: transparent; color: #FFF3D6; border: none; box-shadow: none;
+            }
+            body:has(#lobbyScreen.hidden) .teaching-mode-card .seg-btn.active { background: #FFF3D6; color: #5E6B2D; box-shadow: 0 2px 0 rgba(0,0,0,.25); }
+
+            #practiceScreen .stage-row-card { background: transparent !important; border: none !important; box-shadow: none !important; padding: 0 14px !important; margin: 4px 0 0 !important; }
+            #practiceScreen .stage-row-card .group-label-badge,
+            #practiceScreen .range-group-card .group-label-badge { display: none !important; }
+            #practiceScreen .stage-nav { display: grid !important; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; background: none; border: none; padding: 0; }
+            #practiceScreen .stage-tab {
+                min-height: 58px; padding: 8px 4px; border-radius: 16px; border: none !important; font-size: .95rem; line-height: 1.35;
+                background: #FFF3D6; color: #6B4A32; box-shadow: 0 3px 0 rgba(0,0,0,.22);
+            }
+            #practiceScreen .stage-tab.active { background: #7A8A3E; color: #fff; box-shadow: 0 3px 0 rgba(0,0,0,.3); }
+            #practiceScreen .progress-range-row { display: flex !important; flex-direction: column; gap: 10px; padding: 0 14px !important; background: none !important; border: none !important; box-shadow: none !important; margin: 4px 0 0 !important; }
+            #practiceScreen .santa-panel { flex-wrap: wrap !important; }
+            #practiceScreen .santa-panel .sleigh-progress-box { order: 5; flex: 1 1 100%; margin-top: 4px; padding: 3px 12px; box-shadow: none; background: rgba(168,69,59,.08) !important; }
+            #practiceScreen .sleigh-progress-box { width: 100%; box-sizing: border-box; border: none !important; border-radius: 999px; background: #FFF3D6 !important; padding: 6px 14px; box-shadow: 0 3px 0 rgba(0,0,0,.2); }
+            #practiceScreen .sleigh-progress-box .track-rail { margin-left: 16px; }
+            #practiceScreen .range-group-card { background: transparent !important; border: none !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; width: 100%; }
+            #practiceScreen .range-selector-bar { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.7fr); gap: 8px; width: 100%; background: none !important; border: none !important; padding: 0 !important; box-shadow: none !important; }
+            #practiceScreen .range-chip {
+                padding: 10px 2px; border-radius: 16px; border: none !important; font-size: .92rem; font-weight: 900; white-space: nowrap; overflow: hidden;
+                background: #FFF3D6; color: #6B4A32; box-shadow: 0 3px 0 rgba(0,0,0,.22);
+            }
+            #practiceScreen .range-chip.active { background: #7A8A3E; color: #fff; box-shadow: 0 3px 0 rgba(0,0,0,.3); }
+        }
+        @media (max-width: 340px) { #practiceScreen .range-chip { font-size: .8rem; } #practiceScreen .stage-tab { font-size: .85rem; } }
+        @media (max-width: 385px) {
+            body:has(#lobbyScreen.hidden) #topHomeBtn { padding: 4px 7px !important; font-size: .64rem !important; }
+            body:has(#lobbyScreen.hidden) #practiceOpBadge { padding: 3px 6px !important; font-size: .7rem !important; }
+            body:has(#lobbyScreen.hidden) #soundToggleBtn { padding: 5px 9px !important; }
+            body:has(#lobbyScreen.hidden) .top-nav-row { column-gap: 4px !important; }
+        }
+        @media (max-width: 335px) {
+            body:has(#lobbyScreen.hidden) .top-nav-row { grid-template-areas: "home . sound" "title title title" "mode mode mode" !important; }
+        }
+        @media (max-width: 335px) {
+            body:has(#lobbyScreen.hidden) .teaching-mode-card .seg-pill-group button,
+            body:has(#lobbyScreen.hidden) .teaching-mode-card .seg-pill-group .seg-btn { font-size: .72rem !important; padding-left: 6px !important; padding-right: 6px !important; }
+        }
+        @media (min-width: 861px) {
+            .santa-panel .speech-bubble { font-size: clamp(1.4rem, 2.5vh, 1.8rem); line-height: 1.5; }
+        }
+        @media (max-width: 600px) {
+            body:has(#lobbyScreen.hidden) #practiceOpBadge {
+                background: transparent !important; border: none !important; box-shadow: none !important;
+                color: #FFF3D6 !important; padding: 0 2px !important; font-size: .88rem !important; border-bottom: 3px solid #F2C14E !important; border-radius: 0 !important; padding-bottom: 3px !important;
+                text-shadow: 0 2px 0 rgba(60,20,10,.4); display: flex; align-items: center; justify-content: center; gap: 6px; pointer-events: none;
+            }
+            body:has(#lobbyScreen.hidden) #practiceOpBadge::before,
+            body:has(#lobbyScreen.hidden) #practiceOpBadge::after {
+                content: none; display: none;
+            }
+            body:has(#lobbyScreen.hidden) #practiceOpBadge * { color: #FFF3D6 !important; }
+        }
+        @media (max-width: 385px) {
+            body:has(#lobbyScreen.hidden) #practiceOpBadge { font-size: .74rem !important; gap: 3px; }
+            body:has(#lobbyScreen.hidden) #practiceOpBadge::before, body:has(#lobbyScreen.hidden) #practiceOpBadge::after { width: 6px; }
+        }
+        /* ===== 手機操作區：字級統一（標題 > 控制鈕 > 圖示鈕） ===== */
+        @media (max-width: 600px) {
+            body:has(#lobbyScreen.hidden) #topHomeZhuyin,
+            body:has(#lobbyScreen.hidden) #soundTextZhuyin { display: none !important; }
+            body:has(#lobbyScreen.hidden) #topHomeBtn,
+            body:has(#lobbyScreen.hidden) #soundToggleBtn {
+                width: 46px; height: 46px; padding: 0 !important; display: inline-flex; align-items: center; justify-content: center;
+                font-size: 1.35rem !important; border-radius: 50% !important; gap: 0 !important;
+            }
+            body:has(#lobbyScreen.hidden) #topHomeBtn > span, body:has(#lobbyScreen.hidden) #soundToggleBtn > span { font-size: 1.35rem; line-height: 1; }
+            body:has(#lobbyScreen.hidden) #practiceOpBadge { font-size: 1.18rem !important; font-weight: 900 !important; letter-spacing: .02em; padding-bottom: 4px !important; }
+            body:has(#lobbyScreen.hidden) #segWBBtn, body:has(#lobbyScreen.hidden) #segSoloBtn { font-size: .95rem !important; }
+            body:has(#lobbyScreen.hidden) #practiceScreen .stage-tab { font-size: .95rem !important; }
+            body:has(#lobbyScreen.hidden) #practiceScreen .stage-tab .stage-tab-title { font-weight: 900; }
+            body:has(#lobbyScreen.hidden) #practiceScreen .range-chip { font-size: .95rem !important; font-weight: 900; }
+        }
+        @media (max-width: 385px) {
+            body:has(#lobbyScreen.hidden) #topHomeBtn, body:has(#lobbyScreen.hidden) #soundToggleBtn { width: 42px; height: 42px; }
+            body:has(#lobbyScreen.hidden) #practiceOpBadge { font-size: 1rem !important; }
+            body:has(#lobbyScreen.hidden) #segWBBtn, body:has(#lobbyScreen.hidden) #segSoloBtn,
+            body:has(#lobbyScreen.hidden) #practiceScreen .stage-tab, body:has(#lobbyScreen.hidden) #practiceScreen .range-chip { font-size: .88rem !important; }
+        }
+        @media (max-width: 340px) {
+            body:has(#lobbyScreen.hidden) #practiceOpBadge { font-size: .88rem !important; }
+            body:has(#lobbyScreen.hidden) #segWBBtn, body:has(#lobbyScreen.hidden) #segSoloBtn,
+            body:has(#lobbyScreen.hidden) #practiceScreen .stage-tab, body:has(#lobbyScreen.hidden) #practiceScreen .range-chip { font-size: .8rem !important; }
+        }
+        /* ===== 手機：進入畫面時，短暫閃示兩顆圖示鈕的說明 ===== */
+        .icon-hint { position: fixed; z-index: 9999; pointer-events: none; background: #FFF3D6; color: #5A2A22; border: 2.5px solid #5A2A22;
+            border-radius: 14px; padding: 4px 10px; font-weight: 900; font-size: .9rem; line-height: 1.5; white-space: nowrap;
+            box-shadow: 0 3px 0 rgba(0,0,0,.25); opacity: 0; transform: translateY(-4px); animation: iconHintFlash 3.2s ease both; }
+        .icon-hint::before { content: ""; position: absolute; top: -9px; width: 0; height: 0; border: 7px solid transparent; border-bottom-color: #5A2A22; border-top: 0; }
+        .icon-hint.hint-left::before { left: 18px; }
+        .icon-hint.hint-right::before { right: 18px; }
+        @keyframes iconHintFlash { 0% { opacity: 0; transform: translateY(-4px); } 10%, 78% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(-2px); } }
+        @keyframes iconBtnPulse { 0%, 100% { transform: scale(1); } 30% { transform: scale(1.18); } 60% { transform: scale(1); } }
+        .icon-pulse { animation: iconBtnPulse 1s ease 2; }
+        @media (min-width: 601px) { .icon-hint { display: none !important; } }
+        @media (max-width: 600px) {
+            body:has(#lobbyScreen.hidden) .santa-panel .speech-bubble { font-size: 1.3rem !important; line-height: 1.45; }
+        }
+        @media (max-width: 340px) {
+            body:has(#lobbyScreen.hidden) .santa-panel .speech-bubble { font-size: 1.1rem !important; }
+        }
+        @media (max-width: 600px) { .ch-bubble { font-size: 1.3rem !important; line-height: 1.5; } }
+        @media (max-width: 340px) { .ch-bubble { font-size: 1.1rem !important; } }
+        @media (min-width: 861px) { .ch-bubble { font-size: clamp(1.3rem, 2.5vh, 1.7rem); } }
+        /* 大尺寸直立平板（如 iPad Pro 12.9 直拿）：圈圈字級依寬度縮小，避免算式列超出 */
+        @media (min-width: 861px) and (max-aspect-ratio: 4/5) {
+            .ch-eq.zv .vg { font-size: clamp(1.3rem, 2.4vw, 3.2rem); }
+        }
+        /* ===== 平板／電腦操作區：標題與按鈕區隔、字級統一 ===== */
+        @media (min-width: 601px) {
+            body:has(#lobbyScreen.hidden) #practiceOpBadge {
+                background: transparent !important; border: none !important; box-shadow: none !important; border-radius: 0 !important;
+                color: #FFF3D6 !important; font-weight: 900 !important; border-bottom: 3px solid #F2C14E !important;
+                padding: 0 6px 3px !important; text-shadow: 0 2px 0 rgba(60,20,10,.4); pointer-events: none;
+            }
+            body:has(#lobbyScreen.hidden) #practiceOpBadge * { color: #FFF3D6 !important; }
+            body:has(#lobbyScreen.hidden) #practiceScreen .stage-tab .stage-tab-title, body:has(#lobbyScreen.hidden) #practiceScreen .range-chip { font-weight: 900; }
+        }
+        @media (min-width: 861px) {
+            body:has(#lobbyScreen.hidden) #practiceOpBadge { font-size: 1.45rem !important; }
+            body:has(#lobbyScreen.hidden) #topHomeBtn, body:has(#lobbyScreen.hidden) #soundToggleBtn { font-size: 1rem !important; }
+            body:has(#lobbyScreen.hidden) #segWBBtn, body:has(#lobbyScreen.hidden) #segSoloBtn { font-size: 1rem !important; }
+            body:has(#lobbyScreen.hidden) #practiceScreen .stage-tab, body:has(#lobbyScreen.hidden) #practiceScreen .range-chip { font-size: 1.05rem !important; }
+            body:has(#lobbyScreen.hidden) .stage-row-card > *:first-child, body:has(#lobbyScreen.hidden) .range-group-card > *:first-child { font-size: 1.02rem !important; }
+        }
+        @media (min-width: 601px) and (max-width: 860px) {
+            body:has(#lobbyScreen.hidden) #practiceOpBadge { font-size: 1.12rem !important; }
+            body:has(#lobbyScreen.hidden) #topHomeBtn, body:has(#lobbyScreen.hidden) #soundToggleBtn { font-size: .86rem !important; }
+            body:has(#lobbyScreen.hidden) #segWBBtn, body:has(#lobbyScreen.hidden) #segSoloBtn { font-size: .86rem !important; }
+            body:has(#lobbyScreen.hidden) #practiceScreen .stage-tab, body:has(#lobbyScreen.hidden) #practiceScreen .range-chip { font-size: .9rem !important; }
+            body:has(#lobbyScreen.hidden) .stage-row-card > *:first-child, body:has(#lobbyScreen.hidden) .range-group-card > *:first-child { font-size: .86rem !important; }
+        }
+        /* 回主畫面／教學模式／音效：三者等高（以最高的教學模式卡為準） */
+        @media (min-width: 601px) {
+            body:has(#lobbyScreen.hidden) #topHomeBtn, body:has(#lobbyScreen.hidden) #soundToggleBtn { height: 43px; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; }
+            body:has(#lobbyScreen.hidden) .teaching-mode-card { height: 43px; box-sizing: border-box; }
+        }
+        @media (min-width: 601px) and (max-width: 860px) {
+            body:has(#lobbyScreen.hidden) #topHomeBtn, body:has(#lobbyScreen.hidden) #soundToggleBtn, body:has(#lobbyScreen.hidden) .teaching-mode-card { height: 40px; }
+        }
+        @media (max-width: 860px) {
+            .ch-side .ch-santa-svg { flex: 0 0 72px; width: 72px; }
+            .ch-side .ch-bubble { flex: 1 1 auto; min-width: 0; }
+        }
+        /* ===== 主畫面（大廳）：標題放大、年級標籤與音效鈕等高同字級、平板直放三欄 ===== */
+        @media (min-width: 861px) {
+            body:has(#lobbyScreen:not(.hidden)) #appTitleZhuyin { font-size: clamp(1.5rem, 2.3vw, 2.1rem) !important; font-weight: 900; }
+            body:has(#lobbyScreen:not(.hidden)) #gradePillZhuyin, body:has(#lobbyScreen:not(.hidden)) #soundToggleBtn { font-size: 1rem !important; height: 40px; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; padding-top: 0; padding-bottom: 0; }
+        }
+        @media (min-width: 601px) and (max-width: 860px) {
+            body:has(#lobbyScreen:not(.hidden)) #gradePillZhuyin, body:has(#lobbyScreen:not(.hidden)) #soundToggleBtn { font-size: .86rem !important; height: 36px; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; padding-top: 0; padding-bottom: 0; }
+        }
+        @media (min-width: 761px) and (max-width: 860px) {
+            #lobbyScreen .portal-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+        }
     </style>
 </head>
 <body>
@@ -4652,9 +4844,9 @@
                 document.getElementById("tab2TitleZhuyin").innerHTML = renderZhuyin("第二關：畫圈圈");
                 document.getElementById("tab3TitleZhuyin").innerHTML = renderZhuyin("第三關：算橫式");
             } else {
-                document.getElementById("tab1TitleZhuyin").innerHTML = renderZhuyin("第一關：看物品減法");
-                document.getElementById("tab2TitleZhuyin").innerHTML = renderZhuyin("第二關：看圈圈減法");
-                document.getElementById("tab3TitleZhuyin").innerHTML = renderZhuyin("第三關：算橫式減法");
+                document.getElementById("tab1TitleZhuyin").innerHTML = renderZhuyin("第一關：數物品");
+                document.getElementById("tab2TitleZhuyin").innerHTML = renderZhuyin("第二關：畫圈圈");
+                document.getElementById("tab3TitleZhuyin").innerHTML = renderZhuyin("第三關：算橫式");
             }
         }
 
@@ -5526,6 +5718,68 @@
         })();
 
         /* 綜合考驗：題目很長時自動把題目字縮小一點（最多縮到 70%），讓題目、圖和按鈕都在畫面內，不用捲動 */
+
+        (function initSleighPlacement() {
+            const mq = window.matchMedia("(max-width: 600px)");
+            const place = () => {
+                const box = document.getElementById("topSleighBar");
+                const row = document.querySelector(".progress-range-row");
+                const panel = document.querySelector(".santa-panel");
+                if (!box || !row || !panel) return;
+                if (mq.matches) { if (box.parentElement !== panel) panel.appendChild(box); }
+                else if (box.parentElement !== row) row.insertBefore(box, row.firstChild);
+            };
+            if (mq.addEventListener) mq.addEventListener("change", place); else mq.addListener(place);
+            place();
+        })();
+
+
+        (function initIconHints() {
+            const lobby = document.getElementById("lobbyScreen");
+            if (!lobby || !window.matchMedia) return;
+            const mq = window.matchMedia("(max-width: 600px)");
+            let timer = null;
+            function flash() {
+                if (!mq.matches || !lobby.classList.contains("hidden")) return;
+                document.querySelectorAll(".icon-hint").forEach(e => e.remove());
+                clearTimeout(timer);
+                [["topHomeBtn", "topHomeZhuyin", "hint-left"], ["soundToggleBtn", "soundTextZhuyin", "hint-right"]].forEach(([btnId, textId, side]) => {
+                    const btn = document.getElementById(btnId);
+                    if (!btn || !btn.getBoundingClientRect().width) return;
+                    btn.classList.remove("icon-pulse"); void btn.offsetWidth; btn.classList.add("icon-pulse");
+                });
+                timer = setTimeout(() => {
+                    document.querySelectorAll(".icon-hint").forEach(e => e.remove());
+                    document.querySelectorAll(".icon-pulse").forEach(e => e.classList.remove("icon-pulse"));
+                }, 3300);
+            }
+            new MutationObserver(() => { if (lobby.classList.contains("hidden")) setTimeout(flash, 350); }).observe(lobby, { attributes: true, attributeFilter: ["class"] });
+        })();
+
+
+        // 綜合考驗：老公公說話框——文字太多時自動縮小字級，剛好放進框內
+        (function initChBubbleFit() {
+            const bub = document.getElementById("chSanta");
+            if (!bub) return;
+            let busy = false;
+            function fit() {
+                if (busy) return; busy = true;
+                try {
+                    bub.style.removeProperty("font-size");
+                    const side = bub.closest(".ch-side");
+                    const phone = window.innerWidth <= 860;
+                    const maxH = phone ? 110 : Math.max(90, (side ? side.clientHeight : 400) * 0.3);
+                    let fs = parseFloat(getComputedStyle(bub).fontSize) || 16;
+                    let guard = 0;
+                    while (bub.getBoundingClientRect().height > maxH && fs > 13 && guard++ < 30) {
+                        fs -= 1; bub.style.setProperty("font-size", fs + "px", "important");
+                    }
+                } finally { busy = false; }
+            }
+            new MutationObserver(() => requestAnimationFrame(fit)).observe(bub, { childList: true, characterData: true, subtree: true });
+            window.addEventListener("resize", () => requestAnimationFrame(fit));
+        })();
+
         function fitChStory() {
             const body = document.getElementById("chBody");
             const st = body && body.querySelector(".ch-story");
@@ -5627,7 +5881,12 @@
                 const ar = arena.getBoundingClientRect(), mr = mb.getBoundingClientRect();
                 eqBtn.classList.add("inline-eq");
                 eqBtn.style.top = (mr.top + mr.height / 2 - ar.top) + "px";
-                eqBtn.style.left = (mr.right - ar.left + 28) + "px";
+                let left = mr.right - ar.left + 28;
+                const bw = eqBtn.offsetWidth || 140, maxLeft = ar.width - bw - 6;
+                if (left > maxLeft) left = Math.max(mr.right - ar.left + 6, maxLeft);
+                eqBtn.style.left = left + "px";
+                // 還是放不下（超窄螢幕）：縮小按鈕
+                if (left + bw > ar.width - 2) { eqBtn.style.fontSize = ".85rem"; eqBtn.style.padding = "5px 9px"; }
             };
             if (eqBtn) { placeEq(); requestAnimationFrame(placeEq); setTimeout(placeEq, 350); }
             ov.querySelector("button").addEventListener("click", () => {
@@ -6124,7 +6383,7 @@
            ========================================================================== */
         function initStaticTexts() {
             document.getElementById("gradePillZhuyin").innerHTML = renderZhuyin("一年級數學");
-            document.getElementById("appTitleZhuyin").innerHTML = renderZhuyin("聖誕老公公的 10 以內加減法大冒險");
+            document.getElementById("appTitleZhuyin").innerHTML = renderZhuyin("聖誕老公公的") + '<br class="ttl-br">' + renderZhuyin("10 以內加減法大冒險");
             document.getElementById("topTeachingLabelZhuyin").innerHTML = renderZhuyin("教學模式：");
             document.getElementById("segWBZhuyin").innerHTML = renderZhuyin("全班小白板");
             document.getElementById("segSoloZhuyin").innerHTML = renderZhuyin("個人闖關");
