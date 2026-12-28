@@ -3686,6 +3686,34 @@
         @media (min-width: 761px) and (max-width: 860px) {
             #lobbyScreen .portal-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
         }
+
+        /* 主畫面（電腦／平板）上下留白：區塊之間拉開，卡片不必撐滿整個高度 */
+        @media (min-width: 601px) {
+            body:has(#lobbyScreen:not(.hidden)) .top-nav-row { padding-top: clamp(22px, 4vh, 34px); padding-bottom: 0; align-items: center; }
+            body:has(#lobbyScreen:not(.hidden)) #lobbyScreen { justify-content: center; gap: clamp(12px, 2.6vh, 24px); padding-top: clamp(10px, 2vh, 18px); padding-bottom: clamp(16px, 3vh, 28px); }
+            body:has(#lobbyScreen:not(.hidden)) #lobbyScreen .lobby-kicker { margin-top: clamp(2px, .8vh, 8px); }
+            body:has(#lobbyScreen:not(.hidden)) #lobbyScreen .portal-grid { flex: 0 1 auto; height: clamp(210px, 46vh, 400px); }
+        }
+        @media (min-width: 601px) {
+            body:has(#lobbyScreen:not(.hidden)) #appTitleZhuyin { top: calc(50% + clamp(14px, 2.7vh, 24px)); }
+            body:has(#lobbyScreen:not(.hidden)) .top-nav-row { padding-top: clamp(14px, 2.6vh, 24px); }
+        }
+        @media (min-width: 601px) and (max-width: 960px) {
+            body:has(#lobbyScreen:not(.hidden)) .ttl-br { display: inline; }
+            body:has(#lobbyScreen:not(.hidden)) #appTitleZhuyin { white-space: normal; line-height: 1.25; }
+        }
+        @media (min-width: 601px) {
+            body:has(#lobbyScreen:not(.hidden)) #lobbyScreen .lobby-kicker { margin-top: calc(-1 * clamp(10px, 2.2vh, 20px)); }
+        }
+        @media (min-width: 961px) {
+            body:has(#lobbyScreen:not(.hidden)) .ttl-br { display: none !important; }
+            body:has(#lobbyScreen:not(.hidden)) #appTitleZhuyin { white-space: nowrap !important; padding: 0 !important; font-size: clamp(1.3rem, 2.4vw, 2.4rem) !important; }
+        }
+        @media (min-width: 601px) and (max-aspect-ratio: 1/1) {
+            body:has(#lobbyScreen:not(.hidden)) #lobbyScreen { justify-content: flex-start; gap: clamp(16px, 3.2vh, 40px); padding-top: clamp(8px, 1.6vh, 20px); }
+            body:has(#lobbyScreen:not(.hidden)) #lobbyScreen .lobby-kicker { margin-top: 0; }
+            body:has(#lobbyScreen:not(.hidden)) #lobbyScreen .portal-grid { height: clamp(260px, 38vh, 620px); }
+        }
     </style>
 </head>
 <body>
