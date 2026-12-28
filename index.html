@@ -3714,6 +3714,77 @@
             body:has(#lobbyScreen:not(.hidden)) #lobbyScreen .lobby-kicker { margin-top: 0; }
             body:has(#lobbyScreen:not(.hidden)) #lobbyScreen .portal-grid { height: clamp(260px, 38vh, 620px); }
         }
+
+        /* 練習畫面（平板／電腦）：控制區整理成兩排
+           第一排＝回主畫面／標題／教學模式／音效；第二排＝三關分頁＋數字範圍；雪橇進度移到老公公卡片 */
+        @media (min-width: 601px) {
+            #practiceScreen:not(.hidden) { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto minmax(0, 1fr); gap: 8px 12px; align-content: stretch; }
+            #practiceScreen .stage-row-card, #practiceScreen .progress-range-row { display: contents; }
+            #practiceScreen .group-label-badge { display: none !important; }
+            #practiceScreen .stage-nav { grid-column: 1; grid-row: 1; width: 100%; min-width: 0; }
+            #practiceScreen .range-group-card { grid-column: 2; grid-row: 1; width: auto; flex: none; min-width: 0; background: transparent !important; box-shadow: none !important; border: none !important; padding: 0 !important; margin: 0 !important; }
+            #practiceScreen .range-selector-bar { display: flex !important; gap: 8px; background: none !important; border: none !important; box-shadow: none !important; padding: 0 !important; }
+            #practiceScreen .range-selector-bar .range-chip { flex: 0 0 auto; white-space: nowrap; padding-left: 16px; padding-right: 16px; }
+            #practiceScreen .classroom-stage { grid-column: 1 / -1; grid-row: 2; }
+            #practiceScreen .santa-panel .sleigh-progress-box { order: 5; flex: 1 1 100%; width: 100%; min-width: 0; box-sizing: border-box; margin: 0; padding: 4px 10px; border: none !important; border-radius: 999px; background: rgba(168,69,59,.08) !important; box-shadow: none !important; }
+            #practiceScreen .santa-panel .sleigh-progress-box .track-label { display: none; }
+            #practiceScreen .santa-panel .sleigh-progress-box .track-rail { margin-left: 4px; }
+        }
+        @media (min-width: 861px) {
+            #practiceScreen .santa-panel { flex-wrap: nowrap; }
+            #practiceScreen .santa-panel .sleigh-progress-box { flex: 0 0 auto; }
+        }
+        @media (min-width: 601px) and (max-width: 860px) {
+            #practiceScreen .santa-panel { flex-wrap: wrap; }
+        }
+        @media (min-width: 601px) {
+            #practiceScreen .santa-panel .sleigh-progress-box .track-rail { height: 30px; padding: 0 10px; }
+            #practiceScreen .santa-panel .sleigh-progress-box .track-rail::before { left: 14px; right: 14px; }
+            #practiceScreen .santa-panel .sleigh-progress-box .ornament-dot { width: 20px; height: 20px; font-size: 12px; }
+            #practiceScreen .santa-panel .sleigh-progress-box .sleigh-mover { font-size: 1.7rem; }
+            #practiceScreen .santa-panel .sleigh-progress-box .tree-goal { font-size: 1.7rem; }
+        }
+        @media (min-width: 601px) and (max-width: 860px) {
+            body:has(#lobbyScreen.hidden) .teaching-mode-caption { display: none; }
+            body:has(#lobbyScreen.hidden) #topHomeZhuyin, body:has(#lobbyScreen.hidden) #soundTextZhuyin { display: none; }
+            body:has(#lobbyScreen.hidden) .top-nav-row { flex-wrap: nowrap !important; justify-content: space-between; }
+            body:has(#lobbyScreen.hidden) .top-left-group { flex: 1 1 auto; min-width: 0; }
+            body:has(#lobbyScreen.hidden) #topHomeBtn, body:has(#lobbyScreen.hidden) #soundToggleBtn { width: 42px; padding: 0; justify-content: center; }
+        }
+        @media (min-width: 601px) {
+            #practiceScreen .range-group-card { display: flex !important; align-items: center; gap: 8px; }
+            #practiceScreen .range-group-card .group-label-badge { display: inline-flex !important; background: none !important; border: none !important; box-shadow: none !important; padding: 0 !important; color: #FFF3D6 !important; font-weight: 900; font-size: 1rem; white-space: nowrap; }
+            #practiceScreen .range-group-card .group-label-badge > span:first-child { display: none; }
+        }
+        @media (min-width: 601px) and (max-width: 860px) {
+            #practiceScreen .range-group-card .group-label-badge { font-size: .86rem; }
+        }
+        @media (min-width: 861px) and (max-width: 1130px) {
+            #practiceScreen .range-selector-bar .range-chip { padding-left: 9px; padding-right: 9px; font-size: .9rem; }
+            #practiceScreen .range-group-card .group-label-badge { font-size: .9rem; }
+            #practiceScreen .range-group-card { gap: 4px; }
+            #practiceScreen .range-selector-bar { gap: 5px; }
+            #practiceScreen .stage-tab { font-size: .9rem; padding-left: 4px; padding-right: 4px; }
+            #practiceScreen .stage-tab .stage-tab-title { white-space: normal; line-height: 1.25; }
+        }
+        @media (min-width: 601px) {
+            #practiceScreen .math-workspace > .sleigh-progress-box { flex: 0 0 auto; align-self: flex-start; width: min(420px, 100%); box-sizing: border-box; margin: 6px 0 4px; padding: 0 !important; background: none !important; border: none !important; box-shadow: none !important; display: flex; align-items: center; gap: 6px; }
+            #practiceScreen .math-workspace > .sleigh-progress-box .track-label { display: none; }
+            #practiceScreen .math-workspace > .sleigh-progress-box .track-rail { flex: 1 1 auto; height: 34px; padding: 0 14px; margin: 0; }
+            #practiceScreen .math-workspace > .sleigh-progress-box .track-rail::before { left: 18px; right: 18px; }
+            #practiceScreen .math-workspace > .sleigh-progress-box .ornament-dot { width: 26px; height: 26px; font-size: 14px; }
+            #practiceScreen .math-workspace > .sleigh-progress-box .sleigh-mover { font-size: 2rem; }
+            #practiceScreen .math-workspace > .sleigh-progress-box .tree-goal { font-size: 1.9rem; }
+        }
+        @media (min-width: 601px) {
+            #practiceScreen .santa-panel .sleigh-progress-box { margin-top: auto; margin-bottom: clamp(8px, 1.6vh, 16px); }
+        }
+        /* 視窗按鈕：手機上直排、同寬同高，不讓注音字折行 */
+        .modal-btn-group .big-cta-btn { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; }
+        .modal-btn-group .big-cta-btn > span { white-space: nowrap; }
+        @media (max-width: 430px) {
+            .modal-btn-group { grid-template-columns: 1fr !important; gap: 10px; }
+        }
     </style>
 </head>
 <body>
@@ -5748,14 +5819,13 @@
         /* 綜合考驗：題目很長時自動把題目字縮小一點（最多縮到 70%），讓題目、圖和按鈕都在畫面內，不用捲動 */
 
         (function initSleighPlacement() {
-            const mq = window.matchMedia("(max-width: 600px)");
+            const mq = window.matchMedia("(min-width: 0px)");
             const place = () => {
                 const box = document.getElementById("topSleighBar");
-                const row = document.querySelector(".progress-range-row");
+                const ws = document.querySelector(".math-workspace");
                 const panel = document.querySelector(".santa-panel");
-                if (!box || !row || !panel) return;
-                if (mq.matches) { if (box.parentElement !== panel) panel.appendChild(box); }
-                else if (box.parentElement !== row) row.insertBefore(box, row.firstChild);
+                if (!box || !ws || !panel) return;
+                if (box.parentElement !== panel) panel.appendChild(box);
             };
             if (mq.addEventListener) mq.addEventListener("change", place); else mq.addListener(place);
             place();
