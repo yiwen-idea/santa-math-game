@@ -3792,6 +3792,12 @@
             body:has(#lobbyScreen.hidden) .teaching-mode-card .seg-pill-group { height: 100%; align-items: center; }
             body:has(#lobbyScreen.hidden) .teaching-mode-card .seg-btn { min-height: 0 !important; height: 34px; }
         }
+        /* 老公公卡片：老公公＋加油話在上方空間置中，雪橇進度固定在最下方 */
+        @media (min-width: 861px) {
+            #practiceScreen .santa-panel { position: relative; justify-content: center; padding-bottom: 62px; gap: clamp(8px, 2vh, 18px); }
+            #practiceScreen .santa-panel .santa-svg-box { margin-top: 0; }
+            #practiceScreen .santa-panel .sleigh-progress-box { position: absolute; left: 10px; right: 10px; bottom: clamp(8px, 1.6vh, 16px); width: auto; margin: 0; }
+        }
     </style>
 </head>
 <body>
@@ -5838,6 +5844,42 @@
             place();
         })();
 
+
+
+        // 練習畫面（平板／電腦）：加油話變長時，自動縮小字級或老公公，讓老公公與文字維持置中、不壓到雪橇進度
+        (function initSantaPanelFit() {
+            const panel = document.querySelector(".santa-panel");
+            const bub = document.getElementById("santaSpeechZhuyin");
+            const box = document.getElementById("santaAvatar");
+            const bar = document.getElementById("topSleighBar");
+            if (!panel || !bub || !box) return;
+            const mq = window.matchMedia("(min-width: 861px)");
+            let busy = false;
+            function fit() {
+                if (busy) return; busy = true;
+                try {
+                    bub.style.removeProperty("font-size");
+                    box.style.removeProperty("max-height");
+                    if (!mq.matches || panel.offsetParent === null) return;
+                    const cs = getComputedStyle(panel);
+                    const barH = bar && bar.parentElement === panel ? bar.offsetHeight + 24 : 0;
+                    const avail = panel.clientHeight - parseFloat(cs.paddingTop) - Math.max(parseFloat(cs.paddingBottom), barH) - 4;
+                    const gap = parseFloat(cs.rowGap) || 8;
+                    let fs = parseFloat(getComputedStyle(bub).fontSize);
+                    const total = () => box.offsetHeight + gap + bub.offsetHeight;
+                    while (total() > avail && fs > 15) { fs -= 1; bub.style.setProperty("font-size", fs + "px", "important"); }
+                    if (total() > avail) {
+                        const h = Math.max(70, avail - gap - bub.offsetHeight);
+                        box.style.setProperty("max-height", h + "px", "important");
+                    }
+                } finally { busy = false; }
+            }
+            new MutationObserver(() => requestAnimationFrame(fit)).observe(bub, { childList: true, subtree: true, characterData: true });
+            window.addEventListener("resize", () => requestAnimationFrame(fit));
+            if (mq.addEventListener) mq.addEventListener("change", fit);
+            window.initSantaPanelFitRun = fit;
+            setTimeout(fit, 300);
+        })();
 
         (function initIconHints() {
             const lobby = document.getElementById("lobbyScreen");
